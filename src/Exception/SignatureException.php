@@ -4,4 +4,6 @@ declare(strict_types=1);
 
 namespace Ecommpay\Exception;
 
-class SignatureException extends EcommpayException {}
+class SignatureException extends EcommpayException
+{
+}

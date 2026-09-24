@@ -16,7 +16,7 @@ class WhenTest extends TestCase
         $innerRule = $this->createMock(RuleInterface::class);
         $innerRule->expects($this->never())->method('validate');
 
-        $when = new When(fn() => false, $innerRule);
+        $when = new When(fn () => false, $innerRule);
 
         $result = $when->validate('amount', 100, new stdClass());
 
@@ -34,7 +34,7 @@ class WhenTest extends TestCase
             ->with('amount', 100, $dto)
             ->willReturn(null);
 
-        $when = new When(fn() => true, $innerRule);
+        $when = new When(fn () => true, $innerRule);
 
         $result = $when->validate('amount', 100, $dto);
 
@@ -46,7 +46,7 @@ class WhenTest extends TestCase
         $innerRule = $this->createMock(RuleInterface::class);
         $innerRule->method('validate')->willReturn('amount is required');
 
-        $when = new When(fn() => true, $innerRule);
+        $when = new When(fn () => true, $innerRule);
 
         $result = $when->validate('amount', null, new stdClass());
 
@@ -78,7 +78,7 @@ class WhenTest extends TestCase
         $dto = new stdClass();
         $dto->type = 'card';
 
-        $condition = fn(object $dto) => $dto->type === 'card';
+        $condition = fn (object $dto) => $dto->type === 'card';
 
         $innerRule = $this->createMock(RuleInterface::class);
         $innerRule
@@ -97,7 +97,7 @@ class WhenTest extends TestCase
         $dto = new stdClass();
         $dto->type = 'wallet';
 
-        $condition = fn(object $dto) => $dto->type === 'card';
+        $condition = fn (object $dto) => $dto->type === 'card';
 
         $innerRule = $this->createMock(RuleInterface::class);
         $innerRule->expects($this->never())->method('validate');
@@ -115,7 +115,7 @@ class WhenTest extends TestCase
         $dto = new stdClass();
         $dto->paymentMethod = 'card';
 
-        $condition = fn(object $dto) => $dto->paymentMethod === 'card';
+        $condition = fn (object $dto) => $dto->paymentMethod === 'card';
         $when = new When($condition, $required);
 
         $resultWhenApplicable = $when->validate('card_number', null, $dto);

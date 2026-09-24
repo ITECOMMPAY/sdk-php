@@ -7,4 +7,6 @@ namespace Ecommpay\Exception;
 use Exception;
 
 /** Base exception for all SDK errors */
-class EcommpayException extends Exception {}
+class EcommpayException extends Exception
+{
+}

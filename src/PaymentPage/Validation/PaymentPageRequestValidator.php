@@ -23,7 +23,7 @@ class PaymentPageRequestValidator extends AbstractValidator
     protected function rules(): array
     {
         $requiredWhenModeNonTokenize = new When(
-            fn(PaymentPageRequest $request) => $request->mode !== PaymentPageRequest::MODE_CARD_TOKENIZE,
+            fn (PaymentPageRequest $request) => $request->mode !== PaymentPageRequest::MODE_CARD_TOKENIZE,
             new Required(),
         );
 
@@ -54,7 +54,7 @@ class PaymentPageRequestValidator extends AbstractValidator
             'redirectTokenizeMode' => new Choice(PaymentPageRequest::REDIRECT_TOKENIZE_MODES),
             'paymentDescription' => new MaxLength(255),
             'customerId' => new When(
-                fn(PaymentPageRequest $request)
+                fn (PaymentPageRequest $request)
                     => $request->mode === PaymentPageRequest::MODE_CARD_TOKENIZE || $request->mode === PaymentPageRequest::MODE_PAYOUT,
                 new Required(),
             ),
@@ -62,7 +62,7 @@ class PaymentPageRequestValidator extends AbstractValidator
             'customerLastName' => new MaxLength(255),
             'customerEmail' => new Rules([
                 new When(
-                    fn(PaymentPageRequest $request) => $request->mode === PaymentPageRequest::MODE_PAYOUT,
+                    fn (PaymentPageRequest $request) => $request->mode === PaymentPageRequest::MODE_PAYOUT,
                     new Required(),
                 ),
                 new Email(),

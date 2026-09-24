@@ -32,7 +32,7 @@ class RecurringValidator extends AbstractValidator
             'startDate' => new Rules([
                 new DateFormat('d-m-Y'),
                 new When(
-                    fn(Recurring $recurring) => $recurring->scheduledPaymentId !== null,
+                    fn (Recurring $recurring) => $recurring->scheduledPaymentId !== null,
                     new Required(),
                 ),
             ]),
