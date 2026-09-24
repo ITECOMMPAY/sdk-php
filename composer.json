@@ -27,11 +27,18 @@
   },
   "require-dev": {
     "phpunit/phpunit": "^9.6",
-    "friendsofphp/php-cs-fixer": "^3.95"
+    "friendsofphp/php-cs-fixer": "^3.95",
+    "vimeo/psalm": "^6.18"
   },
   "scripts": {
     "test": "phpunit",
     "cs-check": "php-cs-fixer check --diff --verbose",
-    "cs-fix": "php-cs-fixer fix"
+    "cs-fix": "php-cs-fixer fix",
+    "psalm": "psalm",
+    "check": [
+      "@cs-check",
+      "@psalm",
+      "@test"
+    ]
   }
 }

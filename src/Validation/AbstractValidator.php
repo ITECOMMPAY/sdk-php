@@ -10,7 +10,7 @@ use Ecommpay\Validation\Rule\Nested;
 abstract class AbstractValidator
 {
     /**
-     * @return array<string, RuleInterface>
+     * @return array
      */
     abstract protected function rules(): array;
 

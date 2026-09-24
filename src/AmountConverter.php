@@ -44,7 +44,7 @@ class AmountConverter
     public function toMinor(float $amount, string $currency): int
     {
         $exponent = $this->getExponent($currency);
-        return (int)round($amount * (10 ** $exponent));
+        return (int)round($amount * (float)(10 ** $exponent));
     }
 
     /**
