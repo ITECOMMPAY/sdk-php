@@ -33,13 +33,13 @@ require __DIR__ . '/vendor/autoload.php';
 
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\PaymentPage;
-use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
+use Ecommpay\PaymentPage\Dto\PaymentParams;
 
 $paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
-$request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
+$params = new PaymentParams(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
-$paymentUrl = $paymentPage->generatePaymentUrl($request);
+$paymentUrl = $paymentPage->generatePaymentUrl($params);
 
 echo $paymentUrl;
 ```
@@ -69,16 +69,16 @@ $paymentPage = new PaymentPage(
 ```php
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\PaymentPage;
-use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
-use Ecommpay\PaymentPage\Dto\Recurring;
+use Ecommpay\PaymentPage\Dto\PaymentParams;
+use Ecommpay\PaymentPage\Dto\RecurringParams;
 
 $paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
-$request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
+$params = new PaymentParams(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
-$request->recurring = new Recurring(true, Recurring::TYPE_AUTO_PURCHASE);
+$params->recurring = new RecurringParams(true, RecurringParams::TYPE_AUTO_PURCHASE);
 
-$paymentUrl = $paymentPage->generatePaymentUrl($request);
+$paymentUrl = $paymentPage->generatePaymentUrl($params);
 ```
 
 ### Setting additional parameters
@@ -86,19 +86,19 @@ $paymentUrl = $paymentPage->generatePaymentUrl($request);
 ```php
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\PaymentPage;
-use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
+use Ecommpay\PaymentPage\Dto\PaymentParams;
 
 $paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
-$request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
+$params = new PaymentParams(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
 // Setting additional parameters that are not defined in the DTO
-$request->additionalParams = [
+$params->additionalParams = [
     'uuid' => 'Lm3V9lmykig2d51Z/2Yrnue9+o5GTkVvY/sRDLKAnSS+AagnGCJ1nsPg==',
     'sender_zip' => '50142',
 ];
 
-$paymentUrl = $paymentPage->generatePaymentUrl($request);
+$paymentUrl = $paymentPage->generatePaymentUrl($params);
 ```
 
 ### Using components independently
@@ -130,9 +130,9 @@ use Ecommpay\Exception\SerializationException;
 use Ecommpay\Exception\EcommpayException;
 
 try {
-    $paymentPage->generatePaymentUrl($request);
+    $paymentPage->generatePaymentUrl($params);
 } catch (ValidationException $e) {
-    // request data is invalid
+    // parameters are invalid
     print_r($e->getErrors());
 } catch (SerializationException $e) {
     // error while converting parameters for payment link

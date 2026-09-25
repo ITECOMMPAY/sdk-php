@@ -7,75 +7,75 @@ declare(strict_types=1);
 namespace Tests\PaymentPage\Serialization;
 
 use Ecommpay\Money;
-use Ecommpay\PaymentPage\Serialization\PaymentPageRequestSerializer;
-use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
-use Ecommpay\PaymentPage\Dto\Recurring;
+use Ecommpay\PaymentPage\Serialization\PaymentParamsSerializer;
+use Ecommpay\PaymentPage\Dto\PaymentParams;
+use Ecommpay\PaymentPage\Dto\RecurringParams;
 use Ecommpay\Exception\SerializationException;
 use PHPUnit\Framework\TestCase;
 use DateTimeImmutable;
 use stdClass;
 
-class PaymentPageRequestSerializerTest extends TestCase
+class PaymentParamsSerializerTest extends TestCase
 {
-    private PaymentPageRequestSerializer $serializer;
+    private PaymentParamsSerializer $serializer;
 
     protected function setUp(): void
     {
-        $this->serializer = new PaymentPageRequestSerializer();
+        $this->serializer = new PaymentParamsSerializer();
     }
 
     public function testSerialize(): void
     {
-        $request = new PaymentPageRequest(123, 'test-payment-123', Money::fromMajor(10, 'USD'));
-        $request->accountToken = 'account-token';
-        $request->operationType = PaymentPageRequest::OPERATION_TYPE_SALE;
-        $request->cssModalWrap = 'css-modal-wrap';
-        $request->forcePaymentMethod = 'card';
-        $request->languageCode = 'EN';
-        $request->merchantFailUrl = 'https://merchant-fail-url';
-        $request->merchantSuccessUrl = 'https://merchant-success-url';
-        $request->mode = PaymentPageRequest::MODE_PURCHASE;
-        $request->targetElement = 'target-element';
-        $request->paymentExtraParam = 'payment-extra-param';
-        $request->paymentDescription = 'test payment';
-        $request->regionCode = 'US';
-        $request->closeOnMissclick = true;
-        $request->forceAcsNewWindow = false;
-        $request->bookingInfo = ['room' => '101', 'nights' => 3];
-        $request->bestBefore = new DateTimeImmutable('2024-01-01T12:00:00+00:00');
-        $request->customerId = 'john-doe';
-        $request->customerFirstName = 'John';
-        $request->customerLastName = 'Doe';
-        $request->customerPhone = '1234567890';
-        $request->customerEmail = 'john.doe@example.com';
-        $request->customerCountry = 'US';
-        $request->customerState = 'FL';
-        $request->customerCity = 'Miami';
-        $request->customerDayOfBirth = '01-01-2000';
-        $request->customerSsn = 12345;
+        $params = new PaymentParams(123, 'test-payment-123', Money::fromMajor(10, 'USD'));
+        $params->accountToken = 'account-token';
+        $params->operationType = PaymentParams::OPERATION_TYPE_SALE;
+        $params->cssModalWrap = 'css-modal-wrap';
+        $params->forcePaymentMethod = 'card';
+        $params->languageCode = 'EN';
+        $params->merchantFailUrl = 'https://merchant-fail-url';
+        $params->merchantSuccessUrl = 'https://merchant-success-url';
+        $params->mode = PaymentParams::MODE_PURCHASE;
+        $params->targetElement = 'target-element';
+        $params->paymentExtraParam = 'payment-extra-param';
+        $params->paymentDescription = 'test payment';
+        $params->regionCode = 'US';
+        $params->closeOnMissclick = true;
+        $params->forceAcsNewWindow = false;
+        $params->bookingInfo = ['room' => '101', 'nights' => 3];
+        $params->bestBefore = new DateTimeImmutable('2024-01-01T12:00:00+00:00');
+        $params->customerId = 'john-doe';
+        $params->customerFirstName = 'John';
+        $params->customerLastName = 'Doe';
+        $params->customerPhone = '1234567890';
+        $params->customerEmail = 'john.doe@example.com';
+        $params->customerCountry = 'US';
+        $params->customerState = 'FL';
+        $params->customerCity = 'Miami';
+        $params->customerDayOfBirth = '01-01-2000';
+        $params->customerSsn = 12345;
 
-        $request->billingPostal = '12345';
-        $request->billingCountry = 'US';
-        $request->billingRegion = 'FL';
-        $request->billingCity = 'Miami';
-        $request->billingAddress = '824 NW 2nd AveMiami, FL 33136';
+        $params->billingPostal = '12345';
+        $params->billingCountry = 'US';
+        $params->billingRegion = 'FL';
+        $params->billingCity = 'Miami';
+        $params->billingAddress = '824 NW 2nd AveMiami, FL 33136';
 
-        $request->redirect = true;
+        $params->redirect = true;
 
-        $request->redirectFailMode = PaymentPageRequest::REDIRECT_MODE_IFRAME;
-        $request->redirectFailUrl = 'https://redirect-fail-url';
-        $request->redirectSuccessMode = PaymentPageRequest::REDIRECT_MODE_PARENT_PAGE;
-        $request->redirectSuccessUrl = 'https://redirect-success-url';
-        $request->redirectTokenizeMode = PaymentPageRequest::REDIRECT_MODE_PARENT_PAGE;
-        $request->redirectTokenizeUrl = 'https://redirect-tokenize-url';
+        $params->redirectFailMode = PaymentParams::REDIRECT_MODE_IFRAME;
+        $params->redirectFailUrl = 'https://redirect-fail-url';
+        $params->redirectSuccessMode = PaymentParams::REDIRECT_MODE_PARENT_PAGE;
+        $params->redirectSuccessUrl = 'https://redirect-success-url';
+        $params->redirectTokenizeMode = PaymentParams::REDIRECT_MODE_PARENT_PAGE;
+        $params->redirectTokenizeUrl = 'https://redirect-tokenize-url';
 
-        $request->redirectOnMobile = false;
+        $params->redirectOnMobile = false;
 
-        $request->additionalParams = [
+        $params->additionalParams = [
             'custom_field' => 'custom_value',
         ];
 
-        $result = $this->serializer->serialize($request);
+        $result = $this->serializer->serialize($params);
 
         $this->assertSame(123, $result['project_id']);
         $this->assertSame('USD', $result['payment_currency']);
@@ -132,19 +132,19 @@ class PaymentPageRequestSerializerTest extends TestCase
 
     public function testSerializeOmitsRecurringWhenNull(): void
     {
-        $request = new PaymentPageRequest(1);
+        $params = new PaymentParams(1);
 
-        $result = $this->serializer->serialize($request);
+        $result = $this->serializer->serialize($params);
 
         $this->assertArrayNotHasKey('recurring', $result);
     }
 
     public function testSerializeEncodesRecurringDtoAsJsonObjectWhenSet(): void
     {
-        $recurring = new Recurring();
+        $recurring = new RecurringParams();
         $recurring->register = true;
-        $recurring->type = Recurring::TYPE_REGULAR;
-        $recurring->period = Recurring::PERIOD_MONTHLY;
+        $recurring->type = RecurringParams::TYPE_REGULAR;
+        $recurring->period = RecurringParams::PERIOD_MONTHLY;
         $recurring->amount = 500;
         $recurring->interval = 5;
         $recurring->time = '10:30:30';
@@ -154,10 +154,10 @@ class PaymentPageRequestSerializerTest extends TestCase
         $recurring->expiryYear = 2027;
         $recurring->scheduledPaymentId = 'scheduled-payment-id';
 
-        $request = new PaymentPageRequest(1);
-        $request->recurring = $recurring;
+        $params = new PaymentParams(1);
+        $params->recurring = $recurring;
 
-        $result = $this->serializer->serialize($request);
+        $result = $this->serializer->serialize($params);
 
         $this->assertSame(
             '{"register":1,"type":"R","period":"M","amount":500,"interval":5,"time":"10:30:30","start_date":"31-12-2026","expiry_day":20,"expiry_month":1,"expiry_year":2027,"scheduled_payment_id":"scheduled-payment-id"}',
@@ -167,22 +167,22 @@ class PaymentPageRequestSerializerTest extends TestCase
 
     public function testSerializeThrowsSerializationExceptionForUnhandledDynamicObjectProperty(): void
     {
-        $request = new PaymentPageRequest(1);
+        $params = new PaymentParams(1);
 
         /** @noinspection PhpDynamicFieldDeclarationInspection */
-        $request->undeclaredObjectField = new stdClass();
+        $params->undeclaredObjectField = new stdClass();
 
         $this->expectException(SerializationException::class);
         $this->expectExceptionMessageMatches('/undeclared_object_field/');
 
-        $this->serializer->serialize($request);
+        $this->serializer->serialize($params);
     }
 
     public function testSerializeOmitsUnsetOptionalFields(): void
     {
-        $request = new PaymentPageRequest(1);
+        $params = new PaymentParams(1);
 
-        $result = $this->serializer->serialize($request);
+        $result = $this->serializer->serialize($params);
 
         $this->assertArrayNotHasKey('customer_email', $result);
         $this->assertArrayNotHasKey('billing_country', $result);

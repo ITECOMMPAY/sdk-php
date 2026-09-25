@@ -8,16 +8,16 @@ namespace Tests\PaymentPage;
 
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\PaymentPage;
-use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
-use Ecommpay\PaymentPage\Dto\Recurring;
+use Ecommpay\PaymentPage\Dto\PaymentParams;
+use Ecommpay\PaymentPage\Dto\RecurringParams;
 use Ecommpay\Exception\ValidationException;
 use PHPUnit\Framework\TestCase;
 
 class PaymentPageTest extends TestCase
 {
-    private function createMinimalValidRequest(): PaymentPageRequest
+    private function createMinimalValidPaymentParams(): PaymentParams
     {
-        return new PaymentPageRequest(1, 'test-payment-1', Money::fromMajor(10, 'USD'));
+        return new PaymentParams(1, 'test-payment-1', Money::fromMajor(10, 'USD'));
     }
 
     // Happy path
@@ -25,7 +25,7 @@ class PaymentPageTest extends TestCase
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidRequest());
+        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidPaymentParams());
 
         $this->assertStringStartsWith('https://paymentpage.ecommpay.com/payment?', $url);
     }
@@ -34,7 +34,7 @@ class PaymentPageTest extends TestCase
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidRequest());
+        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidPaymentParams());
 
         $parsedQuery = [];
         parse_str(parse_url($url, PHP_URL_QUERY), $parsedQuery);
@@ -43,14 +43,14 @@ class PaymentPageTest extends TestCase
         $this->assertNotSame('', $parsedQuery['signature']);
     }
 
-    public function testGeneratePaymentUrlIncludesSerializedRequestFields(): void
+    public function testGeneratePaymentUrlIncludesSerializedParamsFields(): void
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $request = $this->createMinimalValidRequest();
-        $request->paymentDescription = 'Test payment';
+        $params = $this->createMinimalValidPaymentParams();
+        $params->paymentDescription = 'Test payment';
 
-        $url = $paymentPage->generatePaymentUrl($request);
+        $url = $paymentPage->generatePaymentUrl($params);
 
         $parsedQuery = [];
         parse_str(parse_url($url, PHP_URL_QUERY), $parsedQuery);
@@ -60,15 +60,15 @@ class PaymentPageTest extends TestCase
         $this->assertArrayHasKey('interface_type', $parsedQuery);
     }
 
-    public function testGeneratePaymentUrlIncludesFullPurchaseRequestFields(): void
+    public function testGeneratePaymentUrlIncludesFullPurchaseParams(): void
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $request = new PaymentPageRequest(1, 'order-123', Money::fromMajor(10, 'USD'));
-        $request->mode = PaymentPageRequest::MODE_PURCHASE;
-        $request->operationType = PaymentPageRequest::OPERATION_TYPE_SALE;
+        $params = new PaymentParams(1, 'order-123', Money::fromMajor(10, 'USD'));
+        $params->mode = PaymentParams::MODE_PURCHASE;
+        $params->operationType = PaymentParams::OPERATION_TYPE_SALE;
 
-        $url = $paymentPage->generatePaymentUrl($request);
+        $url = $paymentPage->generatePaymentUrl($params);
 
         $parsedQuery = [];
         parse_str(parse_url($url, PHP_URL_QUERY), $parsedQuery);
@@ -82,7 +82,7 @@ class PaymentPageTest extends TestCase
     {
         $paymentPage = new PaymentPage('test-secret-key', 'https://custom.example.com');
 
-        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidRequest());
+        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidPaymentParams());
 
         $this->assertStringStartsWith('https://custom.example.com/payment?', $url);
     }
@@ -91,7 +91,7 @@ class PaymentPageTest extends TestCase
     {
         $paymentPage = new PaymentPage('test-secret-key', 'https://custom.example.com/');
 
-        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidRequest());
+        $url = $paymentPage->generatePaymentUrl($this->createMinimalValidPaymentParams());
 
         $this->assertStringStartsWith('https://custom.example.com/payment?', $url);
         $this->assertStringNotContainsString('.com//payment', $url);
@@ -103,33 +103,33 @@ class PaymentPageTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        $paymentPage->generatePaymentUrl(new PaymentPageRequest(0));
+        $paymentPage->generatePaymentUrl(new PaymentParams(0));
     }
 
     public function testGeneratePaymentUrlThrowsValidationExceptionWhenPaymentAmountMissingAndModeIsNotTokenize(): void
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $request = new PaymentPageRequest(1);
-        $request->mode = PaymentPageRequest::MODE_PURCHASE;
+        $params = new PaymentParams(1);
+        $params->mode = PaymentParams::MODE_PURCHASE;
 
         $this->expectException(ValidationException::class);
 
-        $paymentPage->generatePaymentUrl($request);
+        $paymentPage->generatePaymentUrl($params);
     }
 
     public function testGeneratePaymentUrlThrowsValidationExceptionForNestedRecurringErrors(): void
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $recurring = new Recurring();
+        $recurring = new RecurringParams();
         $recurring->type = 'INVALID_TYPE';
 
-        $request = $this->createMinimalValidRequest();
-        $request->recurring = $recurring;
+        $params = $this->createMinimalValidPaymentParams();
+        $params->recurring = $recurring;
 
         try {
-            $paymentPage->generatePaymentUrl($request);
+            $paymentPage->generatePaymentUrl($params);
             $this->fail('Expected ValidationException was not thrown');
         } catch (ValidationException $e) {
             $errors = $e->getErrors();
@@ -141,10 +141,10 @@ class PaymentPageTest extends TestCase
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $request = $this->createMinimalValidRequest();
-        $request->additionalParams = ['custom_field' => 'custom_value'];
+        $params = $this->createMinimalValidPaymentParams();
+        $params->additionalParams = ['custom_field' => 'custom_value'];
 
-        $url = $paymentPage->generatePaymentUrl($request);
+        $url = $paymentPage->generatePaymentUrl($params);
 
         $parsedQuery = [];
         parse_str(parse_url($url, PHP_URL_QUERY), $parsedQuery);
@@ -154,16 +154,16 @@ class PaymentPageTest extends TestCase
 
     public function testGeneratePaymentUrlProducesDifferentSignatureWhenIgnoredParamsDiffer(): void
     {
-        $requestA = $this->createMinimalValidRequest();
-        $requestA->paymentDescription = 'Description A';
+        $paramsA = $this->createMinimalValidPaymentParams();
+        $paramsA->paymentDescription = 'Description A';
 
-        $requestB = $this->createMinimalValidRequest();
-        $requestB->paymentDescription = 'Description B';
+        $paramsB = $this->createMinimalValidPaymentParams();
+        $paramsB->paymentDescription = 'Description B';
 
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $urlA = $paymentPage->generatePaymentUrl($requestA);
-        $urlB = $paymentPage->generatePaymentUrl($requestB);
+        $urlA = $paymentPage->generatePaymentUrl($paramsA);
+        $urlB = $paymentPage->generatePaymentUrl($paramsB);
 
         $queryA = [];
         $queryB = [];
@@ -173,14 +173,14 @@ class PaymentPageTest extends TestCase
         $this->assertNotSame($queryA['signature'], $queryB['signature']);
     }
 
-    public function testGeneratePaymentUrlProducesSameSignatureForIdenticalRequests(): void
+    public function testGeneratePaymentUrlProducesSameSignatureForIdenticalParams(): void
     {
         $paymentPage = new PaymentPage('test-secret-key');
 
-        $request = $this->createMinimalValidRequest();
+        $params = $this->createMinimalValidPaymentParams();
 
-        $urlA = $paymentPage->generatePaymentUrl($request);
-        $urlB = $paymentPage->generatePaymentUrl($request);
+        $urlA = $paymentPage->generatePaymentUrl($params);
+        $urlB = $paymentPage->generatePaymentUrl($params);
 
         $queryA = [];
         $queryB = [];

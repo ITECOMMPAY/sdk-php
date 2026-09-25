@@ -53,9 +53,9 @@ abstract class AbstractSerializer
     /**
      * @throws SerializationException
      */
-    protected function assertNoRawObjects(array $params): void
+    protected function assertNoRawObjects(array $data): void
     {
-        foreach ($params as $key => $value) {
+        foreach ($data as $key => $value) {
             if (is_object($value)) {
                 throw new SerializationException(
                     sprintf('Field "%s" of type %s was not serialized', $key, get_class($value)),

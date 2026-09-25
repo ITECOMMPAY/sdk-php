@@ -6,26 +6,26 @@ declare(strict_types=1);
 
 namespace Tests\PaymentPage\Validation;
 
-use Ecommpay\PaymentPage\Dto\Recurring;
+use Ecommpay\PaymentPage\Dto\RecurringParams;
 use Ecommpay\Exception\ValidationException;
-use Ecommpay\PaymentPage\Validation\RecurringValidator;
+use Ecommpay\PaymentPage\Validation\RecurringParamsValidator;
 use PHPUnit\Framework\TestCase;
 
-class RecurringValidatorTest extends TestCase
+class RecurringParamsValidatorTest extends TestCase
 {
-    private RecurringValidator $validator;
+    private RecurringParamsValidator $validator;
 
     protected function setUp(): void
     {
-        $this->validator = new RecurringValidator();
+        $this->validator = new RecurringParamsValidator();
     }
 
-    private function createValidRecurring(): Recurring
+    private function createValidRecurring(): RecurringParams
     {
-        $recurring = new Recurring();
+        $recurring = new RecurringParams();
         $recurring->register = true;
-        $recurring->type = Recurring::TYPE_REGULAR;
-        $recurring->period = Recurring::PERIOD_MONTHLY;
+        $recurring->type = RecurringParams::TYPE_REGULAR;
+        $recurring->period = RecurringParams::PERIOD_MONTHLY;
         $recurring->amount = 100;
         $recurring->interval = 1;
         $recurring->time = '12:00:00';
@@ -38,7 +38,7 @@ class RecurringValidatorTest extends TestCase
         return $recurring;
     }
 
-    private function getErrorsFromValidation(Recurring $recurring): array
+    private function getErrorsFromValidation(RecurringParams $recurring): array
     {
         try {
             $this->validator->validate($recurring);
@@ -58,7 +58,7 @@ class RecurringValidatorTest extends TestCase
 
     public function testDoesNotThrowWhenAllOptionalFieldsAreNull(): void
     {
-        $recurring = new Recurring();
+        $recurring = new RecurringParams();
 
         $this->validator->validate($recurring);
 
@@ -95,9 +95,9 @@ class RecurringValidatorTest extends TestCase
     public function validTypeProvider(): array
     {
         return [
-            [Recurring::TYPE_REGULAR],
-            [Recurring::TYPE_ONE_CLICK],
-            [Recurring::TYPE_AUTO_PURCHASE],
+            [RecurringParams::TYPE_REGULAR],
+            [RecurringParams::TYPE_ONE_CLICK],
+            [RecurringParams::TYPE_AUTO_PURCHASE],
         ];
     }
 

@@ -7,49 +7,49 @@ declare(strict_types=1);
 namespace Tests\PaymentPage\Validation;
 
 use Ecommpay\Money;
-use Ecommpay\PaymentPage\Validation\PaymentPageRequestValidator;
-use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
-use Ecommpay\PaymentPage\Dto\Recurring;
+use Ecommpay\PaymentPage\Validation\PaymentParamsValidator;
+use Ecommpay\PaymentPage\Dto\PaymentParams;
+use Ecommpay\PaymentPage\Dto\RecurringParams;
 use Ecommpay\Exception\ValidationException;
 use PHPUnit\Framework\TestCase;
 
-class PaymentPageRequestValidatorTest extends TestCase
+class PaymentParamsValidatorTest extends TestCase
 {
-    private PaymentPageRequestValidator $validator;
+    private PaymentParamsValidator $validator;
 
     protected function setUp(): void
     {
-        $this->validator = new PaymentPageRequestValidator();
+        $this->validator = new PaymentParamsValidator();
     }
 
-    private function createValidRequest(): PaymentPageRequest
+    private function createValidPaymentParams(): PaymentParams
     {
-        $request = new PaymentPageRequest(123, 'order-123', Money::fromMajor(10, 'USD'));
-        $request->operationType = PaymentPageRequest::OPERATION_TYPE_SALE;
-        $request->mode = PaymentPageRequest::MODE_PURCHASE;
-        $request->languageCode = 'en';
-        $request->customerPhone = '1234567890';
-        $request->regionCode = 'US';
-        $request->customerCountry = 'US';
-        $request->billingCountry = 'US';
-        $request->customerDayOfBirth = '15-06-1990';
-        $request->redirectFailMode = PaymentPageRequest::REDIRECT_MODE_IFRAME;
-        $request->redirectSuccessMode = PaymentPageRequest::REDIRECT_MODE_IFRAME;
-        $request->redirectTokenizeMode = PaymentPageRequest::REDIRECT_MODE_IFRAME;
-        $request->paymentDescription = 'Order payment';
-        $request->customerFirstName = 'John';
-        $request->customerLastName = 'Doe';
-        $request->customerEmail = 'john@example.com';
-        $request->customerState = 'CA';
-        $request->customerCity = 'Los Angeles';
+        $params = new PaymentParams(123, 'order-123', Money::fromMajor(10, 'USD'));
+        $params->operationType = PaymentParams::OPERATION_TYPE_SALE;
+        $params->mode = PaymentParams::MODE_PURCHASE;
+        $params->languageCode = 'en';
+        $params->customerPhone = '1234567890';
+        $params->regionCode = 'US';
+        $params->customerCountry = 'US';
+        $params->billingCountry = 'US';
+        $params->customerDayOfBirth = '15-06-1990';
+        $params->redirectFailMode = PaymentParams::REDIRECT_MODE_IFRAME;
+        $params->redirectSuccessMode = PaymentParams::REDIRECT_MODE_IFRAME;
+        $params->redirectTokenizeMode = PaymentParams::REDIRECT_MODE_IFRAME;
+        $params->paymentDescription = 'Order payment';
+        $params->customerFirstName = 'John';
+        $params->customerLastName = 'Doe';
+        $params->customerEmail = 'john@example.com';
+        $params->customerState = 'CA';
+        $params->customerCity = 'Los Angeles';
 
-        return $request;
+        return $params;
     }
 
-    private function getErrorsFromValidation(PaymentPageRequest $request): array
+    private function getErrorsFromValidation(PaymentParams $params): array
     {
         try {
-            $this->validator->validate($request);
+            $this->validator->validate($params);
             $this->fail('Expected ValidationException was not thrown');
         } catch (ValidationException $e) {
             return $e->getErrors();
@@ -57,21 +57,21 @@ class PaymentPageRequestValidatorTest extends TestCase
     }
 
     // Happy path
-    public function testDoesNotThrowForFullyValidRequest(): void
+    public function testDoesNotThrowForFullyValidPaymentParams(): void
     {
-        $this->validator->validate($this->createValidRequest());
+        $this->validator->validate($this->createValidPaymentParams());
 
         $this->addToAssertionCount(1);
     }
 
     public function testThrowsWhenMoneyIsMissingAndModeIsNotTokenize(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = PaymentPageRequest::MODE_PURCHASE;
-        $request->paymentId = null;
-        $request->money = null;
+        $params = $this->createValidPaymentParams();
+        $params->mode = PaymentParams::MODE_PURCHASE;
+        $params->paymentId = null;
+        $params->money = null;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('money', $errors);
         $this->assertSame(['money is required'], $errors['money']);
@@ -80,23 +80,23 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testDoesNotRequireMoneyWhenModeIsCardTokenize(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = PaymentPageRequest::MODE_CARD_TOKENIZE;
-        $request->customerId = 'john';
-        $request->money = null;
-        $request->paymentId = null;
+        $params = $this->createValidPaymentParams();
+        $params->mode = PaymentParams::MODE_CARD_TOKENIZE;
+        $params->customerId = 'john';
+        $params->money = null;
+        $params->paymentId = null;
 
-        $this->validator->validate($request);
+        $this->validator->validate($params);
 
         $this->addToAssertionCount(1);
     }
 
     public function testThrowsWhenPaymentIdExceedsMaxLength(): void
     {
-        $request = $this->createValidRequest();
-        $request->paymentId = str_repeat('a', 256);
+        $params = $this->createValidPaymentParams();
+        $params->paymentId = str_repeat('a', 256);
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('paymentId', $errors);
         $this->assertSame(
@@ -107,11 +107,11 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testPaymentIdStopsAtFirstFailingRuleInComposition(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = PaymentPageRequest::MODE_PURCHASE;
-        $request->paymentId = null;
+        $params = $this->createValidPaymentParams();
+        $params->mode = PaymentParams::MODE_PURCHASE;
+        $params->paymentId = null;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertSame(['paymentId is required'], $errors['paymentId']);
     }
@@ -120,10 +120,10 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsWhenOperationTypeIsNotInAllowedChoices(): void
     {
-        $request = $this->createValidRequest();
-        $request->operationType = 'unknown';
+        $params = $this->createValidPaymentParams();
+        $params->operationType = 'unknown';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('operationType', $errors);
         $this->assertSame(
@@ -134,10 +134,10 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsWhenModeIsNotInAllowedChoices(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = 'invalid_mode';
+        $params = $this->createValidPaymentParams();
+        $params->mode = 'invalid_mode';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('mode', $errors);
         $this->assertSame(
@@ -153,10 +153,10 @@ class PaymentPageRequestValidatorTest extends TestCase
      */
     public function testAcceptsValidLanguageCode(string $code): void
     {
-        $request = $this->createValidRequest();
-        $request->languageCode = $code;
+        $params = $this->createValidPaymentParams();
+        $params->languageCode = $code;
 
-        $this->validator->validate($request);
+        $this->validator->validate($params);
 
         $this->addToAssertionCount(1);
     }
@@ -173,10 +173,10 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsCustomMessageWhenLanguageCodeIsInvalid(): void
     {
-        $request = $this->createValidRequest();
-        $request->languageCode = 'eng';
+        $params = $this->createValidPaymentParams();
+        $params->languageCode = 'eng';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('languageCode', $errors);
         $this->assertSame(
@@ -189,10 +189,10 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsCustomMessageWhenCustomerPhoneIsTooShort(): void
     {
-        $request = $this->createValidRequest();
-        $request->customerPhone = '123';
+        $params = $this->createValidPaymentParams();
+        $params->customerPhone = '123';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('customerPhone', $errors);
         $this->assertSame(
@@ -203,10 +203,10 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsWhenCustomerPhoneContainsNonDigits(): void
     {
-        $request = $this->createValidRequest();
-        $request->customerPhone = '123-456-7890';
+        $params = $this->createValidPaymentParams();
+        $params->customerPhone = '123-456-7890';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('customerPhone', $errors);
     }
@@ -216,10 +216,10 @@ class PaymentPageRequestValidatorTest extends TestCase
      */
     public function testThrowsWhenCountryFieldIsInvalid(string $field): void
     {
-        $request = $this->createValidRequest();
-        $request->{$field} = 'usa';
+        $params = $this->createValidPaymentParams();
+        $params->{$field} = 'usa';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey($field, $errors);
         $this->assertSame(
@@ -241,10 +241,10 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsWhenCustomerDayOfBirthDoesNotMatchFormat(): void
     {
-        $request = $this->createValidRequest();
-        $request->customerDayOfBirth = '1990-06-15';
+        $params = $this->createValidPaymentParams();
+        $params->customerDayOfBirth = '1990-06-15';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('customerDayOfBirth', $errors);
         $this->assertSame(
@@ -260,10 +260,10 @@ class PaymentPageRequestValidatorTest extends TestCase
      */
     public function testThrowsWhenRedirectModeFieldIsInvalid(string $field): void
     {
-        $request = $this->createValidRequest();
-        $request->{$field} = 'invalid_mode';
+        $params = $this->createValidPaymentParams();
+        $params->{$field} = 'invalid_mode';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey($field, $errors);
     }
@@ -279,20 +279,20 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testRedirectTokenizeModeRejectsBlankPageUnlikeOtherRedirectModes(): void
     {
-        $request = $this->createValidRequest();
-        $request->redirectTokenizeMode = PaymentPageRequest::REDIRECT_MODE_BLANK_PAGE;
+        $params = $this->createValidPaymentParams();
+        $params->redirectTokenizeMode = PaymentParams::REDIRECT_MODE_BLANK_PAGE;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('redirectTokenizeMode', $errors);
     }
 
     public function testRedirectFailModeAcceptsBlankPage(): void
     {
-        $request = $this->createValidRequest();
-        $request->redirectFailMode = PaymentPageRequest::REDIRECT_MODE_BLANK_PAGE;
+        $params = $this->createValidPaymentParams();
+        $params->redirectFailMode = PaymentParams::REDIRECT_MODE_BLANK_PAGE;
 
-        $this->validator->validate($request);
+        $this->validator->validate($params);
 
         $this->addToAssertionCount(1);
     }
@@ -302,10 +302,10 @@ class PaymentPageRequestValidatorTest extends TestCase
      */
     public function testThrowsWhenMaxLengthFieldExceedsLimit(string $field): void
     {
-        $request = $this->createValidRequest();
-        $request->{$field} = str_repeat('a', 256);
+        $params = $this->createValidPaymentParams();
+        $params->{$field} = str_repeat('a', 256);
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey($field, $errors);
         $this->assertSame(
@@ -327,10 +327,10 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsWhenCustomerEmailIsInvalid(): void
     {
-        $request = $this->createValidRequest();
-        $request->customerEmail = 'not-an-email';
+        $params = $this->createValidPaymentParams();
+        $params->customerEmail = 'not-an-email';
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('customerEmail', $errors);
         $this->assertSame(
@@ -343,56 +343,56 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testDoesNotThrowWhenRecurringIsNull(): void
     {
-        $request = $this->createValidRequest();
-        $request->recurring = null;
+        $params = $this->createValidPaymentParams();
+        $params->recurring = null;
 
-        $this->validator->validate($request);
+        $this->validator->validate($params);
 
         $this->addToAssertionCount(1);
     }
 
     public function testPropagatesNestedRecurringErrorsWithCorrectPrefix(): void
     {
-        $recurring = new Recurring();
+        $recurring = new RecurringParams();
         $recurring->type = 'INVALID_TYPE';
 
-        $request = $this->createValidRequest();
-        $request->recurring = $recurring;
+        $params = $this->createValidPaymentParams();
+        $params->recurring = $recurring;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('recurring.type', $errors);
     }
 
     public function testDoesNotThrowWhenRecurringIsFullyValid(): void
     {
-        $recurring = new Recurring();
-        $recurring->type = Recurring::TYPE_REGULAR;
-        $recurring->period = Recurring::PERIOD_MONTHLY;
+        $recurring = new RecurringParams();
+        $recurring->type = RecurringParams::TYPE_REGULAR;
+        $recurring->period = RecurringParams::PERIOD_MONTHLY;
         $recurring->amount = 100;
         $recurring->interval = 1;
         $recurring->expiryDay = 1;
         $recurring->expiryMonth = 1;
         $recurring->expiryYear = (int)date('Y') + 1;
 
-        $request = $this->createValidRequest();
-        $request->recurring = $recurring;
+        $params = $this->createValidPaymentParams();
+        $params->recurring = $recurring;
 
-        $this->validator->validate($request);
+        $this->validator->validate($params);
 
         $this->addToAssertionCount(1);
     }
 
     public function testAccumulatesErrorsFromMultipleInvalidFieldsIncludingNested(): void
     {
-        $recurring = new Recurring();
+        $recurring = new RecurringParams();
         $recurring->type = 'INVALID';
 
-        $request = $this->createValidRequest();
-        $request->operationType = 'refund';
-        $request->recurring = $recurring;
+        $params = $this->createValidPaymentParams();
+        $params->operationType = 'refund';
+        $params->recurring = $recurring;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertArrayHasKey('operationType', $errors);
         $this->assertArrayHasKey('recurring.type', $errors);
@@ -400,54 +400,54 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     public function testThrowsWhenCustomerIdIsMissingAndModeIsTokenize(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = PaymentPageRequest::MODE_CARD_TOKENIZE;
-        $request->customerId = null;
-        $request->money = null;
-        $request->paymentId = null;
+        $params = $this->createValidPaymentParams();
+        $params->mode = PaymentParams::MODE_CARD_TOKENIZE;
+        $params->customerId = null;
+        $params->money = null;
+        $params->paymentId = null;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertSame(['customerId is required'], $errors['customerId']);
     }
 
     public function testThrowsWhenCustomerIdIsMissingAndModeIsPayout(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = PaymentPageRequest::MODE_PAYOUT;
-        $request->customerId = null;
-        $request->money = null;
-        $request->paymentId = null;
+        $params = $this->createValidPaymentParams();
+        $params->mode = PaymentParams::MODE_PAYOUT;
+        $params->customerId = null;
+        $params->money = null;
+        $params->paymentId = null;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertSame(['customerId is required'], $errors['customerId']);
     }
 
     public function testThrowsWhenCustomerEmailIsMissingAndModeIsPayout(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = PaymentPageRequest::MODE_PAYOUT;
-        $request->customerId = 'john';
-        $request->customerEmail = null;
-        $request->money = null;
-        $request->paymentId = null;
+        $params = $this->createValidPaymentParams();
+        $params->mode = PaymentParams::MODE_PAYOUT;
+        $params->customerId = 'john';
+        $params->customerEmail = null;
+        $params->money = null;
+        $params->paymentId = null;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertSame(['customerEmail is required'], $errors['customerEmail']);
     }
 
     public function testThrowsWhenCustomerEmailIsInvalidAndModeIsPayout(): void
     {
-        $request = $this->createValidRequest();
-        $request->mode = PaymentPageRequest::MODE_PAYOUT;
-        $request->customerId = 'john';
-        $request->customerEmail = 'invalid-email';
-        $request->money = null;
-        $request->paymentId = null;
+        $params = $this->createValidPaymentParams();
+        $params->mode = PaymentParams::MODE_PAYOUT;
+        $params->customerId = 'john';
+        $params->customerEmail = 'invalid-email';
+        $params->money = null;
+        $params->paymentId = null;
 
-        $errors = $this->getErrorsFromValidation($request);
+        $errors = $this->getErrorsFromValidation($params);
 
         $this->assertSame(['customerEmail must be a valid email'], $errors['customerEmail']);
     }

@@ -6,9 +6,9 @@ namespace Ecommpay\PaymentPage;
 
 use Ecommpay\Exception\SerializationException;
 use Ecommpay\Exception\ValidationException;
-use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
-use Ecommpay\PaymentPage\Serialization\PaymentPageRequestSerializer;
-use Ecommpay\PaymentPage\Validation\PaymentPageRequestValidator;
+use Ecommpay\PaymentPage\Dto\PaymentParams;
+use Ecommpay\PaymentPage\Serialization\PaymentParamsSerializer;
+use Ecommpay\PaymentPage\Validation\PaymentParamsValidator;
 use Ecommpay\Signer;
 
 class PaymentPage
@@ -31,13 +31,13 @@ class PaymentPage
      * @throws SerializationException
      * @throws ValidationException
      */
-    public function generatePaymentUrl(PaymentPageRequest $request): string
+    public function generatePaymentUrl(PaymentParams $params): string
     {
-        (new PaymentPageRequestValidator())->validate($request);
+        (new PaymentParamsValidator())->validate($params);
 
-        $params = (new PaymentPageRequestSerializer())->serialize($request);
-        $params['signature'] = $this->signer->sign($params);
+        $data = (new PaymentParamsSerializer())->serialize($params);
+        $data['signature'] = $this->signer->sign($data);
 
-        return rtrim($this->baseUrl, '/') . '/payment?' . http_build_query($params);
+        return rtrim($this->baseUrl, '/') . '/payment?' . http_build_query($data);
     }
 }

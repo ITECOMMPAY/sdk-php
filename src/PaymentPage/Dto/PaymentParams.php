@@ -7,7 +7,7 @@ namespace Ecommpay\PaymentPage\Dto;
 use DateTimeImmutable;
 use Ecommpay\Money;
 
-class PaymentPageRequest
+class PaymentParams
 {
     public const OPERATION_TYPE_SALE = 'sale';
     public const OPERATION_TYPE_AUTH = 'auth';
@@ -100,7 +100,7 @@ class PaymentPageRequest
 
     public ?bool $redirectOnMobile = null;
 
-    public ?Recurring $recurring = null;
+    public ?RecurringParams $recurring = null;
 
     public ?array $additionalParams = [];
 
@@ -147,7 +147,7 @@ class PaymentPageRequest
         ?string $redirectTokenizeMode = null,
         ?string $redirectTokenizeUrl = null,
         ?bool $redirectOnMobile = null,
-        ?Recurring $recurring = null,
+        ?RecurringParams $recurring = null,
         ?array $additionalParams = null
     ) {
         $this->projectId = $projectId;
