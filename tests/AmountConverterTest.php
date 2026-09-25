@@ -7,25 +7,14 @@ declare(strict_types=1);
 namespace Tests;
 
 use Ecommpay\AmountConverter;
-use Ecommpay\Exception\InvalidArgumentException;
 use Ecommpay\Exception\UnsupportedCurrencyException;
 use PHPUnit\Framework\TestCase;
 
 class AmountConverterTest extends TestCase
 {
-    private const FIXTURE_PATH = __DIR__ . '/Fixtures/currency-exponents.php';
-
     private function createConverter(): AmountConverter
     {
-        return new AmountConverter(self::FIXTURE_PATH);
-    }
-
-    public function testConstructorThrowsExceptionWhenFileDoesNotExist(): void
-    {
-        $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessageMatches('/does not exist/');
-
-        new AmountConverter('/non/existent/path.php');
+        return new AmountConverter();
     }
 
     public function testToMinor(): void

@@ -9,7 +9,6 @@ use Ecommpay\Gate\GateApiClient;
 use Ecommpay\Gate\GateCallbackHandler;
 use Ecommpay\PaymentPage\PaymentPage;
 use Ecommpay\PaymentPage\PaymentPageUrlGenerator;
-use Ecommpay\Exception\InvalidArgumentException;
 
 class Client
 {
@@ -17,9 +16,6 @@ class Client
     public Gate $gate;
     public AmountConverter $amountConverter;
 
-    /**
-     * @throws InvalidArgumentException
-     */
     public function __construct(string $secretKey, ?Config $config = null)
     {
         $config = $config ?? new Config();
@@ -38,6 +34,6 @@ class Client
             new GateCallbackHandler($signature),
         );
 
-        $this->amountConverter = new AmountConverter($config->currencyExponentsPath);
+        $this->amountConverter = new AmountConverter();
     }
 }

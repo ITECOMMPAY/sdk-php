@@ -5,37 +5,19 @@ declare(strict_types=1);
 namespace Ecommpay;
 
 use Ecommpay\Exception\UnsupportedCurrencyException;
-use Ecommpay\Exception\InvalidArgumentException;
 
 class AmountConverter
 {
-    private const DEFAULT_EXPONENTS_PATH = __DIR__ . '/../resources/currency-exponents.php';
+    private const EXPONENTS_PATH = __DIR__ . '/../resources/currency-exponents.php';
 
     /**
      * @var array<string, int>
      */
     private array $exponents;
 
-    /**
-     * @throws InvalidArgumentException
-     */
-    public function __construct(?string $exponentsPath = null)
+    public function __construct()
     {
-        $exponentsPath = $exponentsPath ?? self::DEFAULT_EXPONENTS_PATH;
-
-        if (!is_file($exponentsPath)) {
-            throw new InvalidArgumentException(sprintf('Currency exponents file "%s" does not exist', $exponentsPath));
-        }
-
-        $exponents = require $exponentsPath;
-
-        if (!is_array($exponents)) {
-            throw new InvalidArgumentException(
-                sprintf('Currency exponents file "%s" must return an array', $exponentsPath),
-            );
-        }
-
-        $this->exponents = $exponents;
+        $this->exponents = require self::EXPONENTS_PATH;
     }
 
     /**

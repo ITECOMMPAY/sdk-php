@@ -76,7 +76,7 @@ class MoneyTest extends TestCase
         ];
     }
 
-    public function testFromMajorConvertsAmountUsingDefaultExponentsFile(): void
+    public function testFromMajor(): void
     {
         $money = Money::fromMajor(100.50, 'USD');
 

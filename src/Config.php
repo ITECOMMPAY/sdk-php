@@ -14,7 +14,4 @@ class Config
 
     /** Parameters that should be ignored when generating the signature */
     public array $signatureIgnoredParameters = [];
-
-    /** You can specify the path to your own file containing currencies and their exponents */
-    public ?string $currencyExponentsPath = null;
 }

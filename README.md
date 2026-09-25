@@ -125,7 +125,6 @@ You can configure some aspects of the SDK using the `Ecommpay\Config` class. All
 | `paymentPageUrl`             | `string` | Base URL for generating the payment page link, defaults to `https://paymentpage.ecommpay.com`                                                                             |
 | `gateUrl`                    | `string` | Base URL for making requests to Gate, defaults to `https://api.ecommpay.com`                                                                                              |
 | `signatureIgnoredParameters` | `array`  | Parameters that should be ignored when generating the signature. By default, the `frame_mode` parameter and any parameters starting with an underscore (`_`) are ignored. |
-| `currencyExponentsPath`      | `string` | You can specify the path to your own file containing currencies and their exponents. By default, the `/resources/currency-exponents.php` file is used.                    |
 
 ## Error Handling
 
