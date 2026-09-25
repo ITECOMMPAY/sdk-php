@@ -9,7 +9,6 @@ making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Int
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
-- [Configuration](#configuration)
 - [Error Handling](#error-handling)
 - [License](#license)
 
@@ -32,59 +31,64 @@ composer require ecommpay/sdk-php
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Ecommpay\Client;
 use Ecommpay\Money;
+use Ecommpay\PaymentPage\PaymentPage;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 
-$client = new Client('YOUR_SECRET_KEY');
+$paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
 $request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
-$paymentUrl = $client->paymentPage->generatePaymentUrl($request);
+$paymentUrl = $paymentPage->generatePaymentUrl($request);
 
 echo $paymentUrl;
 ```
 
 ## Usage
 
-### Initializing the Client
+### Initializing the PaymentPage
 
 ```php
-use Ecommpay\Client;
-use Ecommpay\Config;
-
-// Optional config
-$config = new Config();
-$config->paymentPageUrl = 'https://mydomain.com';
-
-$client = new Client('YOUR_SECRET_KEY', $config);
+$paymentPage = new PaymentPage(
+    /* Your project's secret key */
+    'YOUR_SECRET_KEY',
+    
+    /* Custom base URL (optional) */
+    'https://mydomain.com',
+    
+    /* 
+     * Parameters that should be ignored when generating the signature (optional).
+     * By default, the `frame_mode` parameter and any parameters starting with an underscore (`_`) are ignored.
+     */
+    ['custom_param']
+);
 ```
 
 ### Setting recurring parameters
 
 ```php
-use Ecommpay\Client;
 use Ecommpay\Money;
+use Ecommpay\PaymentPage\PaymentPage;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 use Ecommpay\PaymentPage\Dto\Recurring;
 
-$client = new Client('YOUR_SECRET_KEY');
+$paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
 $request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
 $request->recurring = new Recurring(true, Recurring::TYPE_AUTO_PURCHASE);
 
-$paymentUrl = $client->paymentPage->generatePaymentUrl($request);
+$paymentUrl = $paymentPage->generatePaymentUrl($request);
 ```
 
 ### Setting additional parameters
 
 ```php
-use Ecommpay\Client;
 use Ecommpay\Money;
+use Ecommpay\PaymentPage\PaymentPage;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 
-$client = new Client('YOUR_SECRET_KEY');
+$paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
 $request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
@@ -94,7 +98,7 @@ $request->additionalParams = [
     'sender_zip' => '50142',
 ];
 
-$paymentUrl = $client->paymentPage->generatePaymentUrl($request);
+$paymentUrl = $paymentPage->generatePaymentUrl($request);
 ```
 
 ### Using components independently
@@ -116,16 +120,6 @@ $generated = $signature->generate($params);
 $verified = $signature->verify($params, $generated);
 ```
 
-## Configuration
-
-You can configure some aspects of the SDK using the `Ecommpay\Config` class. All parameters are optional.
-
-| Option                       | Type     | Description                                                                                                                                                               |
-|------------------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `paymentPageUrl`             | `string` | Base URL for generating the payment page link, defaults to `https://paymentpage.ecommpay.com`                                                                             |
-| `gateUrl`                    | `string` | Base URL for making requests to Gate, defaults to `https://api.ecommpay.com`                                                                                              |
-| `signatureIgnoredParameters` | `array`  | Parameters that should be ignored when generating the signature. By default, the `frame_mode` parameter and any parameters starting with an underscore (`_`) are ignored. |
-
 ## Error Handling
 
 The SDK throws exceptions that extend `Ecommpay\Exception\EcommpayException`:
@@ -136,7 +130,7 @@ use Ecommpay\Exception\SerializationException;
 use Ecommpay\Exception\EcommpayException;
 
 try {
-    $client->paymentPage->generatePaymentUrl($request);
+    $paymentPage->generatePaymentUrl($request);
 } catch (ValidationException $e) {
     // request data is invalid
     print_r($e->getErrors());
