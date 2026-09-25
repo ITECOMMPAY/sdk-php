@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Ecommpay\PaymentPage\Dto;
 
 use DateTimeImmutable;
+use Ecommpay\Money;
 
 class PaymentPageRequest
 {
@@ -49,9 +50,9 @@ class PaymentPageRequest
         self::REDIRECT_MODE_PARENT_PAGE,
     ];
 
-    public ?int $projectId = null;
-    public ?int $paymentAmount = null;
-
+    public int $projectId;
+    public ?string $paymentId = null;
+    public ?Money $money = null;
     public ?string $accountToken = null;
     public ?string $operationType = null;
     public ?string $cssModalWrap = null;
@@ -62,9 +63,7 @@ class PaymentPageRequest
     public ?string $mode = null;
     public ?string $targetElement = null;
     public ?string $paymentExtraParam = null;
-    public ?string $paymentCurrency = null;
     public ?string $paymentDescription = null;
-    public ?string $paymentId = null;
     public ?string $regionCode = null;
 
     public ?bool $closeOnMissclick = null;
@@ -103,5 +102,97 @@ class PaymentPageRequest
 
     public ?Recurring $recurring = null;
 
-    public array $additionalParams = [];
+    public ?array $additionalParams = [];
+
+    public function __construct(
+        int $projectId,
+        ?string $paymentId = null,
+        ?Money $money = null,
+        ?string $accountToken = null,
+        ?string $operationType = null,
+        ?string $cssModalWrap = null,
+        ?string $forcePaymentMethod = null,
+        ?string $languageCode = null,
+        ?string $merchantFailUrl = null,
+        ?string $merchantSuccessUrl = null,
+        ?string $mode = null,
+        ?string $targetElement = null,
+        ?string $paymentExtraParam = null,
+        ?string $paymentDescription = null,
+        ?string $regionCode = null,
+        ?bool $closeOnMissclick = null,
+        ?bool $forceAcsNewWindow = null,
+        ?array $bookingInfo = null,
+        ?DateTimeImmutable $bestBefore = null,
+        ?string $customerId = null,
+        ?string $customerFirstName = null,
+        ?string $customerLastName = null,
+        ?string $customerPhone = null,
+        ?string $customerEmail = null,
+        ?string $customerCountry = null,
+        ?string $customerState = null,
+        ?string $customerCity = null,
+        ?string $customerDayOfBirth = null,
+        ?int $customerSsn = null,
+        ?string $billingPostal = null,
+        ?string $billingCountry = null,
+        ?string $billingRegion = null,
+        ?string $billingCity = null,
+        ?string $billingAddress = null,
+        ?bool $redirect = null,
+        ?string $redirectFailMode = null,
+        ?string $redirectFailUrl = null,
+        ?string $redirectSuccessMode = null,
+        ?string $redirectSuccessUrl = null,
+        ?string $redirectTokenizeMode = null,
+        ?string $redirectTokenizeUrl = null,
+        ?bool $redirectOnMobile = null,
+        ?Recurring $recurring = null,
+        ?array $additionalParams = null
+    ) {
+        $this->projectId = $projectId;
+        $this->paymentId = $paymentId;
+        $this->money = $money;
+        $this->accountToken = $accountToken;
+        $this->operationType = $operationType;
+        $this->cssModalWrap = $cssModalWrap;
+        $this->forcePaymentMethod = $forcePaymentMethod;
+        $this->languageCode = $languageCode;
+        $this->merchantFailUrl = $merchantFailUrl;
+        $this->merchantSuccessUrl = $merchantSuccessUrl;
+        $this->mode = $mode;
+        $this->targetElement = $targetElement;
+        $this->paymentExtraParam = $paymentExtraParam;
+        $this->paymentDescription = $paymentDescription;
+        $this->regionCode = $regionCode;
+        $this->closeOnMissclick = $closeOnMissclick;
+        $this->forceAcsNewWindow = $forceAcsNewWindow;
+        $this->bookingInfo = $bookingInfo;
+        $this->bestBefore = $bestBefore;
+        $this->customerId = $customerId;
+        $this->customerFirstName = $customerFirstName;
+        $this->customerLastName = $customerLastName;
+        $this->customerPhone = $customerPhone;
+        $this->customerEmail = $customerEmail;
+        $this->customerCountry = $customerCountry;
+        $this->customerState = $customerState;
+        $this->customerCity = $customerCity;
+        $this->customerDayOfBirth = $customerDayOfBirth;
+        $this->customerSsn = $customerSsn;
+        $this->billingPostal = $billingPostal;
+        $this->billingCountry = $billingCountry;
+        $this->billingRegion = $billingRegion;
+        $this->billingCity = $billingCity;
+        $this->billingAddress = $billingAddress;
+        $this->redirect = $redirect;
+        $this->redirectFailMode = $redirectFailMode;
+        $this->redirectFailUrl = $redirectFailUrl;
+        $this->redirectSuccessMode = $redirectSuccessMode;
+        $this->redirectSuccessUrl = $redirectSuccessUrl;
+        $this->redirectTokenizeMode = $redirectTokenizeMode;
+        $this->redirectTokenizeUrl = $redirectTokenizeUrl;
+        $this->redirectOnMobile = $redirectOnMobile;
+        $this->recurring = $recurring;
+        $this->additionalParams = $additionalParams;
+    }
 }

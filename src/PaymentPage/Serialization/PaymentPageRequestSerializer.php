@@ -22,6 +22,12 @@ class PaymentPageRequestSerializer extends AbstractSerializer
         $params['interface_type'] = $this->convertArrayToJson(['id' => self::INTERFACE_TYPE]);
         $params['_sdk_version'] = Version::current();
 
+        if ($request->money !== null) {
+            $params['payment_amount'] = $request->money->getMinorAmount();
+            $params['payment_currency'] = $request->money->getCurrency();
+            unset($params['money']);
+        }
+
         if ($request->bestBefore !== null) {
             $params['best_before'] = $request->bestBefore->format('c');
         }

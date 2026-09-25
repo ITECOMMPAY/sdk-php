@@ -41,4 +41,30 @@ class Recurring
     public ?int $expiryMonth = null;
     public ?int $expiryYear = null;
     public ?string $scheduledPaymentId = null;
+
+    public function __construct(
+        ?bool $register = null,
+        ?string $type = null,
+        ?string $period = null,
+        ?int $amount = null,
+        ?int $interval = null,
+        ?string $time = null,
+        ?string $startDate = null,
+        ?int $expiryDay = null,
+        ?int $expiryMonth = null,
+        ?int $expiryYear = null,
+        ?string $scheduledPaymentId = null
+    ) {
+        $this->register = $register;
+        $this->type = $type;
+        $this->period = $period;
+        $this->amount = $amount;
+        $this->interval = $interval;
+        $this->time = $time;
+        $this->startDate = $startDate;
+        $this->expiryDay = $expiryDay;
+        $this->expiryMonth = $expiryMonth;
+        $this->expiryYear = $expiryYear;
+        $this->scheduledPaymentId = $scheduledPaymentId;
+    }
 }

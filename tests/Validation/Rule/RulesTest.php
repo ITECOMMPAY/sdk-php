@@ -8,6 +8,8 @@ use Ecommpay\Validation\Rule\Rules;
 use Ecommpay\Validation\RuleInterface;
 use PHPUnit\Framework\TestCase;
 use stdClass;
+use Ecommpay\Validation\Rule\Min;
+use Ecommpay\Validation\Rule\Range;
 
 class RulesTest extends TestCase
 {
@@ -140,8 +142,8 @@ class RulesTest extends TestCase
     public function testWorksWithRealRuleImplementations(): void
     {
         $rules = new Rules([
-            new \Ecommpay\Validation\Rule\Min(1),
-            new \Ecommpay\Validation\Rule\Range(1, 100),
+            new Min(1),
+            new Range(1, 100),
         ]);
 
         $this->assertNull($rules->validate('amount', 50, new stdClass()));

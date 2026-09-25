@@ -1,9 +1,11 @@
 <?php
 
+/** @noinspection PhpUnhandledExceptionInspection */
 declare(strict_types=1);
 
 namespace Tests\PaymentPage\Serialization;
 
+use Ecommpay\Money;
 use Ecommpay\PaymentPage\Serialization\PaymentPageRequestSerializer;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 use Ecommpay\PaymentPage\Dto\Recurring;
@@ -23,11 +25,7 @@ class PaymentPageRequestSerializerTest extends TestCase
 
     public function testSerialize(): void
     {
-        $request = new PaymentPageRequest();
-        $request->projectId = 123;
-        $request->paymentCurrency = 'USD';
-        $request->paymentAmount = 1000;
-        $request->paymentId = 'test-payment-123';
+        $request = new PaymentPageRequest(123, 'test-payment-123', Money::fromMajor(10, 'USD'));
         $request->accountToken = 'account-token';
         $request->operationType = PaymentPageRequest::OPERATION_TYPE_SALE;
         $request->cssModalWrap = 'css-modal-wrap';
@@ -133,7 +131,7 @@ class PaymentPageRequestSerializerTest extends TestCase
 
     public function testSerializeOmitsRecurringWhenNull(): void
     {
-        $request = new PaymentPageRequest();
+        $request = new PaymentPageRequest(1);
 
         $result = $this->serializer->serialize($request);
 
@@ -155,7 +153,7 @@ class PaymentPageRequestSerializerTest extends TestCase
         $recurring->expiryYear = 2027;
         $recurring->scheduledPaymentId = 'scheduled-payment-id';
 
-        $request = new PaymentPageRequest();
+        $request = new PaymentPageRequest(1);
         $request->recurring = $recurring;
 
         $result = $this->serializer->serialize($request);
@@ -168,9 +166,9 @@ class PaymentPageRequestSerializerTest extends TestCase
 
     public function testSerializeThrowsSerializationExceptionForUnhandledDynamicObjectProperty(): void
     {
-        $request = new PaymentPageRequest();
-        $request->projectId = 1;
+        $request = new PaymentPageRequest(1);
 
+        /** @noinspection PhpDynamicFieldDeclarationInspection */
         $request->undeclaredObjectField = new stdClass();
 
         $this->expectException(SerializationException::class);
@@ -181,8 +179,7 @@ class PaymentPageRequestSerializerTest extends TestCase
 
     public function testSerializeOmitsUnsetOptionalFields(): void
     {
-        $request = new PaymentPageRequest();
-        $request->projectId = 1;
+        $request = new PaymentPageRequest(1);
 
         $result = $this->serializer->serialize($request);
 

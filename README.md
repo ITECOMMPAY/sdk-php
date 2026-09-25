@@ -33,15 +33,12 @@ composer require ecommpay/sdk-php
 require __DIR__ . '/vendor/autoload.php';
 
 use Ecommpay\Client;
+use Ecommpay\Money;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 
 $client = new Client('YOUR_SECRET_KEY');
 
-$request = new PaymentPageRequest();
-$request->projectId = 1;
-$request->paymentCurrency = 'USD';
-$request->paymentAmount = $client->amountConverter->toMinor(10, 'USD');
-$request->paymentId = 'YOUR_PAYMENT_ID';
+$request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
 $paymentUrl = $client->paymentPage->generatePaymentUrl($request);
 
@@ -67,23 +64,15 @@ $client = new Client('YOUR_SECRET_KEY', $config);
 
 ```php
 use Ecommpay\Client;
+use Ecommpay\Money;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 use Ecommpay\PaymentPage\Dto\Recurring;
 
 $client = new Client('YOUR_SECRET_KEY');
 
-$request = new PaymentPageRequest();
-$request->projectId = 1;
-$request->paymentCurrency = 'USD';
-$request->paymentAmount = $client->amountConverter->toMinor(10, 'USD');
-$request->paymentId = 'YOUR_PAYMENT_ID';
+$request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
-$recurring = new Recurring();
-$recurring->register = true;
-$recurring->type = Recurring::TYPE_AUTO_PURCHASE;
-// set the remaining parameters if needed
-
-$request->recurring = $recurring;
+$request->recurring = new Recurring(true, Recurring::TYPE_AUTO_PURCHASE);
 
 $paymentUrl = $client->paymentPage->generatePaymentUrl($request);
 ```
@@ -92,15 +81,12 @@ $paymentUrl = $client->paymentPage->generatePaymentUrl($request);
 
 ```php
 use Ecommpay\Client;
+use Ecommpay\Money;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 
 $client = new Client('YOUR_SECRET_KEY');
 
-$request = new PaymentPageRequest();
-$request->projectId = 1;
-$request->paymentCurrency = 'USD';
-$request->paymentAmount = $client->amountConverter->toMinor(10, 'USD');
-$request->paymentId = 'YOUR_PAYMENT_ID';
+$request = new PaymentPageRequest(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
 // Setting additional parameters that are not defined in the DTO
 $request->additionalParams = [

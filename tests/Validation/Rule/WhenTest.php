@@ -8,6 +8,7 @@ use Ecommpay\Validation\Rule\When;
 use Ecommpay\Validation\RuleInterface;
 use PHPUnit\Framework\TestCase;
 use stdClass;
+use Ecommpay\Validation\Rule\Required;
 
 class WhenTest extends TestCase
 {
@@ -110,7 +111,7 @@ class WhenTest extends TestCase
 
     public function testIntegrationWithRealRule(): void
     {
-        $required = new \Ecommpay\Validation\Rule\Required();
+        $required = new Required();
 
         $dto = new stdClass();
         $dto->paymentMethod = 'card';

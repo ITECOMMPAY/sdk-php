@@ -29,7 +29,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
     {
         [$signature, $validator, $serializer] = $this->createMocks();
 
-        $request = new PaymentPageRequest();
+        $request = new PaymentPageRequest(1);
 
         $validator->expects($this->once())->method('validate')->with($request);
         $serializer
@@ -56,7 +56,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
     {
         [$signature, $validator, $serializer] = $this->createMocks();
 
-        $request = new PaymentPageRequest();
+        $request = new PaymentPageRequest(1);
         $callOrder = [];
 
         $validator
@@ -103,7 +103,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
             ->willReturn('sig');
 
         $generator = new PaymentPageUrlGenerator($signature, null, $validator, $serializer);
-        $generator->generate(new PaymentPageRequest());
+        $generator->generate(new PaymentPageRequest(1));
     }
 
     public function testGenerateUsesDefaultBaseUrlWhenNotProvided(): void
@@ -113,7 +113,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
         $signature->method('generate')->willReturn('sig');
 
         $generator = new PaymentPageUrlGenerator($signature, null, $validator, $serializer);
-        $url = $generator->generate(new PaymentPageRequest());
+        $url = $generator->generate(new PaymentPageRequest(1));
 
         $this->assertStringStartsWith('https://paymentpage.ecommpay.com/payment?', $url);
     }
@@ -125,7 +125,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
         $signature->method('generate')->willReturn('sig');
 
         $generator = new PaymentPageUrlGenerator($signature, 'https://custom.example.com', $validator, $serializer);
-        $url = $generator->generate(new PaymentPageRequest());
+        $url = $generator->generate(new PaymentPageRequest(1));
 
         $this->assertStringStartsWith('https://custom.example.com/payment?', $url);
     }
@@ -137,7 +137,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
         $signature->method('generate')->willReturn('sig');
 
         $generator = new PaymentPageUrlGenerator($signature, 'https://custom.example.com/', $validator, $serializer);
-        $url = $generator->generate(new PaymentPageRequest());
+        $url = $generator->generate(new PaymentPageRequest(1));
 
         $this->assertStringStartsWith('https://custom.example.com/payment?', $url);
         $this->assertStringNotContainsString('.com//payment', $url);
@@ -157,7 +157,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
         $generator = new PaymentPageUrlGenerator($signature, null, $validator, $serializer);
 
         $this->expectException(ValidationException::class);
-        $generator->generate(new PaymentPageRequest());
+        $generator->generate(new PaymentPageRequest(1));
     }
 
     public function testGenerateThrowsSerializationExceptionAndDoesNotCallSignature(): void
@@ -173,7 +173,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
         $generator = new PaymentPageUrlGenerator($signature, null, $validator, $serializer);
 
         $this->expectException(SerializationException::class);
-        $generator->generate(new PaymentPageRequest());
+        $generator->generate(new PaymentPageRequest(1));
     }
 
     public function testGenerateBuildsQueryStringFromAllSerializedParams(): void
@@ -188,7 +188,7 @@ class PaymentPageUrlGeneratorTest extends TestCase
         $signature->method('generate')->willReturn('abc123');
 
         $generator = new PaymentPageUrlGenerator($signature, null, $validator, $serializer);
-        $url = $generator->generate(new PaymentPageRequest());
+        $url = $generator->generate(new PaymentPageRequest(1));
 
         $parsedQuery = [];
         parse_str(parse_url($url, PHP_URL_QUERY), $parsedQuery);

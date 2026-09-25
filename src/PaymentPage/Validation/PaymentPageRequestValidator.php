@@ -8,7 +8,6 @@ use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 use Ecommpay\Validation\AbstractValidator;
 use Ecommpay\Validation\Rule\Choice;
 use Ecommpay\Validation\Rule\CountryCode;
-use Ecommpay\Validation\Rule\CurrencyCode;
 use Ecommpay\Validation\Rule\DateFormat;
 use Ecommpay\Validation\Rule\Email;
 use Ecommpay\Validation\Rule\MaxLength;
@@ -17,6 +16,7 @@ use Ecommpay\Validation\Rule\Regex;
 use Ecommpay\Validation\Rule\Required;
 use Ecommpay\Validation\Rule\Rules;
 use Ecommpay\Validation\Rule\When;
+use Ecommpay\Validation\Rule\Min;
 
 class PaymentPageRequestValidator extends AbstractValidator
 {
@@ -28,15 +28,11 @@ class PaymentPageRequestValidator extends AbstractValidator
         );
 
         return [
-            'projectId' => new Required(),
-            'paymentAmount' => $requiredWhenModeNonTokenize,
+            'projectId' => new Min(1),
+            'money' => $requiredWhenModeNonTokenize,
             'paymentId' => new Rules([
                 $requiredWhenModeNonTokenize,
                 new MaxLength(255),
-            ]),
-            'paymentCurrency' => new Rules([
-                $requiredWhenModeNonTokenize,
-                new CurrencyCode(),
             ]),
             'operationType' => new Choice(PaymentPageRequest::OPERATION_TYPES),
             'mode' => new Choice(PaymentPageRequest::MODES),

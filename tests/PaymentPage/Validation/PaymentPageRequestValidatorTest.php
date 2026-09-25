@@ -1,9 +1,12 @@
 <?php
 
+/** @noinspection PhpUnhandledExceptionInspection */
+
 declare(strict_types=1);
 
 namespace Tests\PaymentPage\Validation;
 
+use Ecommpay\Money;
 use Ecommpay\PaymentPage\Validation\PaymentPageRequestValidator;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 use Ecommpay\PaymentPage\Dto\Recurring;
@@ -21,11 +24,7 @@ class PaymentPageRequestValidatorTest extends TestCase
 
     private function createValidRequest(): PaymentPageRequest
     {
-        $request = new PaymentPageRequest();
-        $request->projectId = 123;
-        $request->paymentAmount = 1000;
-        $request->paymentId = 'order-123';
-        $request->paymentCurrency = 'USD';
+        $request = new PaymentPageRequest(123, 'order-123', Money::fromMajor(10, 'USD'));
         $request->operationType = PaymentPageRequest::OPERATION_TYPE_SALE;
         $request->mode = PaymentPageRequest::MODE_PURCHASE;
         $request->languageCode = 'en';
@@ -65,42 +64,27 @@ class PaymentPageRequestValidatorTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    // Project ID is always required
-    public function testThrowsWhenProjectIdIsMissing(): void
-    {
-        $request = $this->createValidRequest();
-        $request->projectId = null;
-
-        $errors = $this->getErrorsFromValidation($request);
-
-        $this->assertArrayHasKey('projectId', $errors);
-        $this->assertSame(['projectId is required'], $errors['projectId']);
-    }
-
-    public function testThrowsWhenPaymentAmountIsMissingAndModeIsNotTokenize(): void
+    public function testThrowsWhenMoneyIsMissingAndModeIsNotTokenize(): void
     {
         $request = $this->createValidRequest();
         $request->mode = PaymentPageRequest::MODE_PURCHASE;
-        $request->paymentAmount = null;
         $request->paymentId = null;
-        $request->paymentCurrency = null;
+        $request->money = null;
 
         $errors = $this->getErrorsFromValidation($request);
 
-        $this->assertArrayHasKey('paymentAmount', $errors);
-        $this->assertSame(['paymentAmount is required'], $errors['paymentAmount']);
+        $this->assertArrayHasKey('money', $errors);
+        $this->assertSame(['money is required'], $errors['money']);
         $this->assertSame(['paymentId is required'], $errors['paymentId']);
-        $this->assertSame(['paymentCurrency is required'], $errors['paymentCurrency']);
     }
 
-    public function testDoesNotRequirePaymentAmountWhenModeIsCardTokenize(): void
+    public function testDoesNotRequireMoneyWhenModeIsCardTokenize(): void
     {
         $request = $this->createValidRequest();
         $request->mode = PaymentPageRequest::MODE_CARD_TOKENIZE;
         $request->customerId = 'john';
-        $request->paymentAmount = null;
+        $request->money = null;
         $request->paymentId = null;
-        $request->paymentCurrency = null;
 
         $this->validator->validate($request);
 
@@ -130,20 +114,6 @@ class PaymentPageRequestValidatorTest extends TestCase
         $errors = $this->getErrorsFromValidation($request);
 
         $this->assertSame(['paymentId is required'], $errors['paymentId']);
-    }
-
-    public function testThrowsWhenPaymentCurrencyIsInvalidFormat(): void
-    {
-        $request = $this->createValidRequest();
-        $request->paymentCurrency = 'US';
-
-        $errors = $this->getErrorsFromValidation($request);
-
-        $this->assertArrayHasKey('paymentCurrency', $errors);
-        $this->assertSame(
-            ['paymentCurrency must be a valid ISO 4217 currency code'],
-            $errors['paymentCurrency'],
-        );
     }
 
     // --- operationType / mode: Choice ---
@@ -419,13 +389,11 @@ class PaymentPageRequestValidatorTest extends TestCase
         $recurring->type = 'INVALID';
 
         $request = $this->createValidRequest();
-        $request->projectId = null;
         $request->operationType = 'refund';
         $request->recurring = $recurring;
 
         $errors = $this->getErrorsFromValidation($request);
 
-        $this->assertArrayHasKey('projectId', $errors);
         $this->assertArrayHasKey('operationType', $errors);
         $this->assertArrayHasKey('recurring.type', $errors);
     }
@@ -435,9 +403,8 @@ class PaymentPageRequestValidatorTest extends TestCase
         $request = $this->createValidRequest();
         $request->mode = PaymentPageRequest::MODE_CARD_TOKENIZE;
         $request->customerId = null;
-        $request->paymentAmount = null;
+        $request->money = null;
         $request->paymentId = null;
-        $request->paymentCurrency = null;
 
         $errors = $this->getErrorsFromValidation($request);
 
@@ -449,9 +416,8 @@ class PaymentPageRequestValidatorTest extends TestCase
         $request = $this->createValidRequest();
         $request->mode = PaymentPageRequest::MODE_PAYOUT;
         $request->customerId = null;
-        $request->paymentAmount = null;
+        $request->money = null;
         $request->paymentId = null;
-        $request->paymentCurrency = null;
 
         $errors = $this->getErrorsFromValidation($request);
 
@@ -464,9 +430,8 @@ class PaymentPageRequestValidatorTest extends TestCase
         $request->mode = PaymentPageRequest::MODE_PAYOUT;
         $request->customerId = 'john';
         $request->customerEmail = null;
-        $request->paymentAmount = null;
+        $request->money = null;
         $request->paymentId = null;
-        $request->paymentCurrency = null;
 
         $errors = $this->getErrorsFromValidation($request);
 
@@ -479,9 +444,8 @@ class PaymentPageRequestValidatorTest extends TestCase
         $request->mode = PaymentPageRequest::MODE_PAYOUT;
         $request->customerId = 'john';
         $request->customerEmail = 'invalid-email';
-        $request->paymentAmount = null;
+        $request->money = null;
         $request->paymentId = null;
-        $request->paymentCurrency = null;
 
         $errors = $this->getErrorsFromValidation($request);
 
