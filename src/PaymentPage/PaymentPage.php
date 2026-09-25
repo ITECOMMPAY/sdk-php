@@ -9,13 +9,13 @@ use Ecommpay\Exception\ValidationException;
 use Ecommpay\PaymentPage\Dto\PaymentPageRequest;
 use Ecommpay\PaymentPage\Serialization\PaymentPageRequestSerializer;
 use Ecommpay\PaymentPage\Validation\PaymentPageRequestValidator;
-use Ecommpay\Signature;
+use Ecommpay\Signer;
 
 class PaymentPage
 {
     private const DEFAULT_BASE_URL = 'https://paymentpage.ecommpay.com';
 
-    private Signature $signature;
+    private Signer $signer;
     private string $baseUrl;
 
     public function __construct(
@@ -23,7 +23,7 @@ class PaymentPage
         ?string $baseUrl = null,
         array $signatureIgnoredParams = []
     ) {
-        $this->signature = new Signature($secretKey, $signatureIgnoredParams);
+        $this->signer = new Signer($secretKey, $signatureIgnoredParams);
         $this->baseUrl = $baseUrl ?? self::DEFAULT_BASE_URL;
     }
 
@@ -36,7 +36,7 @@ class PaymentPage
         (new PaymentPageRequestValidator())->validate($request);
 
         $params = (new PaymentPageRequestSerializer())->serialize($request);
-        $params['signature'] = $this->signature->generate($params);
+        $params['signature'] = $this->signer->sign($params);
 
         return rtrim($this->baseUrl, '/') . '/payment?' . http_build_query($params);
     }

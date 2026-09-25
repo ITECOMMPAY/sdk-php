@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace Tests;
 
 use PHPUnit\Framework\TestCase;
-use Ecommpay\Signature;
+use Ecommpay\Signer;
 use Ecommpay\Exception\SignatureException;
 
-class SignatureTest extends TestCase
+class SignerTest extends TestCase
 {
-    public function testGenerateSignature(): void
+    public function testSign(): void
     {
-        $signature = new Signature('secret');
+        $signer = new Signer('secret');
 
-        $result = $signature->generate([
+        $result = $signer->sign([
             'customer' => [
                 'project_id' => 0,
                 'id' => 'sutm_id',
@@ -37,11 +37,11 @@ class SignatureTest extends TestCase
         );
     }
 
-    public function testGenerateSignatureWithIgnoredParameters(): void
+    public function testSignWithIgnoredParams(): void
     {
-        $signature = new Signature('secret', ['ignore_param_1', 'ignore_param_2']);
+        $signer = new Signer('secret', ['ignore_param_1', 'ignore_param_2']);
 
-        $result = $signature->generate([
+        $result = $signer->sign([
             'customer' => [
                 'project_id' => 0,
                 'id' => 'sutm_id',
@@ -69,16 +69,16 @@ class SignatureTest extends TestCase
      */
     public function testVerifyValidSignature(): void
     {
-        $signature = new Signature('secret');
+        $signer = new Signer('secret');
 
         $params = [
             'foo' => 'bar',
         ];
 
-        $params['signature'] = $signature->generate($params);
+        $params['signature'] = $signer->sign($params);
 
         $this->assertTrue(
-            $signature->verify($params)
+            $signer->verify($params)
         );
     }
 
@@ -87,7 +87,7 @@ class SignatureTest extends TestCase
      */
     public function testVerifyInvalidSignature(): void
     {
-        $signature = new Signature('secret');
+        $signer = new Signer('secret');
 
         $params = [
             'foo' => 'bar',
@@ -96,7 +96,7 @@ class SignatureTest extends TestCase
         $params['signature'] = 'foo-bar';
 
         $this->assertFalse(
-            $signature->verify($params)
+            $signer->verify($params)
         );
     }
 
@@ -104,9 +104,9 @@ class SignatureTest extends TestCase
     {
         $this->expectException(SignatureException::class);
 
-        $signature = new Signature('secret');
+        $signer = new Signer('secret');
 
-        $signature->verify([
+        $signer->verify([
             'foo' => 'bar',
         ]);
     }
@@ -115,9 +115,9 @@ class SignatureTest extends TestCase
     {
         $this->expectException(SignatureException::class);
 
-        $signature = new Signature('secret');
+        $signer = new Signer('secret');
 
-        $signature->verify([
+        $signer->verify([
             'foo' => 'bar',
             'signature' => 123,
         ]);
@@ -128,26 +128,26 @@ class SignatureTest extends TestCase
      */
     public function testVerifyValidSignatureAsMethodParam(): void
     {
-        $signature = new Signature('secret');
+        $signer = new Signer('secret');
 
         $params = [
             'foo' => 'bar',
         ];
 
-        $generatedSignature = $signature->generate($params);
+        $signature = $signer->sign($params);
 
         $this->assertTrue(
-            $signature->verify($params, $generatedSignature)
+            $signer->verify($params, $signature)
         );
 
-        $params['signature'] = $generatedSignature;
+        $params['signature'] = $signature;
 
         $this->assertTrue(
-            $signature->verify($params)
+            $signer->verify($params)
         );
 
         $this->assertTrue(
-            $signature->verify($params, $generatedSignature)
+            $signer->verify($params, $signature)
         );
     }
 }

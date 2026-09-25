@@ -105,10 +105,10 @@ $paymentUrl = $paymentPage->generatePaymentUrl($request);
 
 ```php
 use Ecommpay\AmountConverter;
-use Ecommpay\Signature;
+use Ecommpay\Signer;
 
 // Using classes for working with signature and amounts independently
-$signature = new Signature('YOUR_SECRET_KEY');
+$signer = new Signer('YOUR_SECRET_KEY');
 $amountConverter = new AmountConverter();
 
 $params = [
@@ -116,8 +116,8 @@ $params = [
     'payment_currency' => 'USD'
 ];
 
-$generated = $signature->generate($params);
-$verified = $signature->verify($params, $generated);
+$signature = $signer->sign($params);
+$verified = $signer->verify($params, $signature);
 ```
 
 ## Error Handling

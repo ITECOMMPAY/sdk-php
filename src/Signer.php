@@ -6,24 +6,24 @@ namespace Ecommpay;
 
 use Ecommpay\Exception\SignatureException;
 
-class Signature
+class Signer
 {
     private const ITEMS_DELIMITER = ';';
     private const ALGORITHM = 'sha512';
-    private const DEFAULT_IGNORED_PARAMETERS = ['frame_mode'];
+    private const DEFAULT_IGNORED_PARAMS = ['frame_mode'];
 
     private string $secretKey;
-    private array $ignoredParameters;
+    private array $ignoredParams;
 
-    public function __construct(string $secretKey, array $ignoredParameters = [])
+    public function __construct(string $secretKey, array $ignoredParams = [])
     {
         $this->secretKey = $secretKey;
-        $this->ignoredParameters = array_unique(
-            array_merge(self::DEFAULT_IGNORED_PARAMETERS, $ignoredParameters),
+        $this->ignoredParams = array_unique(
+            array_merge(self::DEFAULT_IGNORED_PARAMS, $ignoredParams),
         );
     }
 
-    public function generate(array $params): string
+    public function sign(array $params): string
     {
         $stringToSign = implode(self::ITEMS_DELIMITER, $this->prepareParams($params));
         return base64_encode(
@@ -52,7 +52,7 @@ class Signature
         // Remove signature from provided params anyway
         unset($params['signature']);
 
-        return hash_equals($this->generate($params), $signature);
+        return hash_equals($this->sign($params), $signature);
     }
 
     private function prepareParams(array $params, string $prefix = '', bool $sort = true): array
@@ -88,7 +88,7 @@ class Signature
 
     private function shouldIgnoreParameter(string $key): bool
     {
-        if (in_array($key, $this->ignoredParameters, true)) {
+        if (in_array($key, $this->ignoredParams, true)) {
             return true;
         }
 
