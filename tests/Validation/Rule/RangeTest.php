@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\Range;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -14,7 +15,7 @@ class RangeTest extends TestCase
     {
         $rule = new Range(1, 10);
 
-        $result = $rule->validate('age', null, new stdClass());
+        $result = $rule->validate('age', null, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -26,7 +27,7 @@ class RangeTest extends TestCase
     {
         $rule = new Range(1, 10);
 
-        $result = $rule->validate('age', $value, new stdClass());
+        $result = $rule->validate('age', $value, new ValidationContext(new stdClass()));
 
         $this->assertSame('age must be an integer', $result);
     }
@@ -48,7 +49,7 @@ class RangeTest extends TestCase
     {
         $rule = new Range(1, 10);
 
-        $result = $rule->validate('age', 1, new stdClass());
+        $result = $rule->validate('age', 1, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -57,7 +58,7 @@ class RangeTest extends TestCase
     {
         $rule = new Range(1, 10);
 
-        $result = $rule->validate('age', 10, new stdClass());
+        $result = $rule->validate('age', 10, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -66,7 +67,7 @@ class RangeTest extends TestCase
     {
         $rule = new Range(1, 10);
 
-        $result = $rule->validate('age', 5, new stdClass());
+        $result = $rule->validate('age', 5, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -75,7 +76,7 @@ class RangeTest extends TestCase
     {
         $rule = new Range(1, 10);
 
-        $result = $rule->validate('age', 0, new stdClass());
+        $result = $rule->validate('age', 0, new ValidationContext(new stdClass()));
 
         $this->assertSame('age must be between 1 and 10', $result);
     }
@@ -84,7 +85,7 @@ class RangeTest extends TestCase
     {
         $rule = new Range(1, 10);
 
-        $result = $rule->validate('age', 11, new stdClass());
+        $result = $rule->validate('age', 11, new ValidationContext(new stdClass()));
 
         $this->assertSame('age must be between 1 and 10', $result);
     }
@@ -93,11 +94,11 @@ class RangeTest extends TestCase
     {
         $rule = new Range(-10, -1);
 
-        $this->assertNull($rule->validate('offset', -5, new stdClass()));
+        $this->assertNull($rule->validate('offset', -5, new ValidationContext(new stdClass())));
 
         $this->assertSame(
             'offset must be between -10 and -1',
-            $rule->validate('offset', 0, new stdClass()),
+            $rule->validate('offset', 0, new ValidationContext(new stdClass())),
         );
     }
 
@@ -105,11 +106,11 @@ class RangeTest extends TestCase
     {
         $rule = new Range(5, 5);
 
-        $this->assertNull($rule->validate('value', 5, new stdClass()));
+        $this->assertNull($rule->validate('value', 5, new ValidationContext(new stdClass())));
 
         $this->assertSame(
             'value must be between 5 and 5',
-            $rule->validate('value', 4, new stdClass()),
+            $rule->validate('value', 4, new ValidationContext(new stdClass())),
         );
     }
 }

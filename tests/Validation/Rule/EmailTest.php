@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\Email;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -19,7 +20,7 @@ class EmailTest extends TestCase
 
     public function testReturnsNullWhenValueIsNull(): void
     {
-        $result = $this->rule->validate('email', null, new stdClass());
+        $result = $this->rule->validate('email', null, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -29,7 +30,7 @@ class EmailTest extends TestCase
      */
     public function testReturnsNullForValidEmail(string $email): void
     {
-        $result = $this->rule->validate('email', $email, new stdClass());
+        $result = $this->rule->validate('email', $email, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -50,7 +51,7 @@ class EmailTest extends TestCase
      */
     public function testReturnsErrorForInvalidEmailString(string $email): void
     {
-        $result = $this->rule->validate('email', $email, new stdClass());
+        $result = $this->rule->validate('email', $email, new ValidationContext(new stdClass()));
 
         $this->assertSame('email must be a valid email', $result);
     }
@@ -73,7 +74,7 @@ class EmailTest extends TestCase
      */
     public function testReturnsErrorWhenValueIsNotString($value): void
     {
-        $result = $this->rule->validate('email', $value, new stdClass());
+        $result = $this->rule->validate('email', $value, new ValidationContext(new stdClass()));
 
         $this->assertSame('email must be a valid email', $result);
     }

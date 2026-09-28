@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Ecommpay\Validation\Rule;
 
 use Ecommpay\Validation\RuleInterface;
+use Ecommpay\Validation\ValidationContext;
 
-class MaxLength implements RuleInterface
+final class MaxLength implements RuleInterface
 {
     private int $maxLength;
 
@@ -15,7 +16,7 @@ class MaxLength implements RuleInterface
         $this->maxLength = $maxLength;
     }
 
-    public function validate(string $field, $value, object $dto): ?string
+    public function validate(string $field, $value, ValidationContext $context): ?string
     {
         if ($value === null) {
             return null;

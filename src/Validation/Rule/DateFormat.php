@@ -6,8 +6,9 @@ namespace Ecommpay\Validation\Rule;
 
 use Ecommpay\Validation\RuleInterface;
 use DateTime;
+use Ecommpay\Validation\ValidationContext;
 
-class DateFormat implements RuleInterface
+final class DateFormat implements RuleInterface
 {
     private string $format;
 
@@ -16,7 +17,7 @@ class DateFormat implements RuleInterface
         $this->format = $format;
     }
 
-    public function validate(string $field, $value, object $dto): ?string
+    public function validate(string $field, $value, ValidationContext $context): ?string
     {
         if ($value === null) {
             return null;

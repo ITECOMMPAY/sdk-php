@@ -10,6 +10,7 @@ use Ecommpay\Validation\AbstractValidator;
 use Ecommpay\Validation\RuleInterface;
 use Ecommpay\Validation\Rule\Nested;
 use Ecommpay\Exception\ValidationException;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -125,7 +126,7 @@ class AbstractValidatorTest extends TestCase
         $rule = $this->createMock(RuleInterface::class);
         $rule->expects($this->once())
             ->method('validate')
-            ->with('amount', 100, $dto)
+            ->with('amount', 100, new ValidationContext($dto))
             ->willReturn(null);
 
         $validator = $this->createValidator(['amount' => $rule]);
@@ -156,7 +157,7 @@ class AbstractValidatorTest extends TestCase
         $rule = $this->createMock(RuleInterface::class);
         $rule->expects($this->once())
             ->method('validate')
-            ->with('amount', null, $dto)
+            ->with('amount', null, new ValidationContext($dto))
             ->willReturn(null);
 
         $validator = $this->createValidator(['amount' => $rule]);
@@ -171,7 +172,13 @@ class AbstractValidatorTest extends TestCase
         $rule = $this->createMock(RuleInterface::class);
         $rule->expects($this->once())
             ->method('validate')
-            ->with('email', 'test@example.com', $this->identicalTo($dto))
+            ->with(
+                'email',
+                'test@example.com',
+                $this->callback(function (ValidationContext $context) use ($dto): bool {
+                    return $context->getCurrent() === $dto;
+                })
+            )
             ->willReturn(null);
 
         $validator = $this->createValidator(['email' => $rule]);

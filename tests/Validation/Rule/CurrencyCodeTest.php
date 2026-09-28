@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\CurrencyCode;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -19,7 +20,7 @@ class CurrencyCodeTest extends TestCase
 
     public function testReturnsNullWhenValueIsNull(): void
     {
-        $result = $this->rule->validate('currency', null, new stdClass());
+        $result = $this->rule->validate('currency', null, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -29,7 +30,7 @@ class CurrencyCodeTest extends TestCase
      */
     public function testReturnsNullForValidCurrencyCode(string $code): void
     {
-        $result = $this->rule->validate('currency', $code, new stdClass());
+        $result = $this->rule->validate('currency', $code, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -49,7 +50,7 @@ class CurrencyCodeTest extends TestCase
      */
     public function testReturnsFormatErrorForInvalidCurrencyCode(string $code): void
     {
-        $result = $this->rule->validate('currency', $code, new stdClass());
+        $result = $this->rule->validate('currency', $code, new ValidationContext(new stdClass()));
 
         $this->assertSame(
             'currency must be a valid ISO 4217 currency code',

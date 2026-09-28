@@ -7,6 +7,9 @@ declare(strict_types=1);
 namespace Tests\PaymentPage\Serialization;
 
 use Ecommpay\Money;
+use Ecommpay\PaymentPage\Dto\BillingParams;
+use Ecommpay\PaymentPage\Dto\CustomerParams;
+use Ecommpay\PaymentPage\Dto\RedirectParams;
 use Ecommpay\PaymentPage\Serialization\PaymentParamsSerializer;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
 use Ecommpay\PaymentPage\Dto\RecurringParams;
@@ -43,33 +46,38 @@ class PaymentParamsSerializerTest extends TestCase
         $params->forceAcsNewWindow = false;
         $params->bookingInfo = ['room' => '101', 'nights' => 3];
         $params->bestBefore = new DateTimeImmutable('2024-01-01T12:00:00+00:00');
-        $params->customerId = 'john-doe';
-        $params->customerFirstName = 'John';
-        $params->customerLastName = 'Doe';
-        $params->customerPhone = '1234567890';
-        $params->customerEmail = 'john.doe@example.com';
-        $params->customerCountry = 'US';
-        $params->customerState = 'FL';
-        $params->customerCity = 'Miami';
-        $params->customerDayOfBirth = '01-01-2000';
-        $params->customerSsn = 12345;
 
-        $params->billingPostal = '12345';
-        $params->billingCountry = 'US';
-        $params->billingRegion = 'FL';
-        $params->billingCity = 'Miami';
-        $params->billingAddress = '824 NW 2nd AveMiami, FL 33136';
+        $params->customer = new CustomerParams(
+            'john-doe',
+            'John',
+            'Doe',
+            '1234567890',
+            'john.doe@example.com',
+            'US',
+            'FL',
+            'Miami',
+            '01-01-2000',
+            12345
+        );
 
-        $params->redirect = true;
+        $params->billing = new BillingParams(
+            '12345',
+            'US',
+            'FL',
+            'Miami',
+            '824 NW 2nd AveMiami, FL 33136'
+        );
 
-        $params->redirectFailMode = PaymentParams::REDIRECT_MODE_IFRAME;
-        $params->redirectFailUrl = 'https://redirect-fail-url';
-        $params->redirectSuccessMode = PaymentParams::REDIRECT_MODE_PARENT_PAGE;
-        $params->redirectSuccessUrl = 'https://redirect-success-url';
-        $params->redirectTokenizeMode = PaymentParams::REDIRECT_MODE_PARENT_PAGE;
-        $params->redirectTokenizeUrl = 'https://redirect-tokenize-url';
-
-        $params->redirectOnMobile = false;
+        $params->redirect = new RedirectParams(
+            true,
+            false,
+            RedirectParams::REDIRECT_MODE_IFRAME,
+            'https://redirect-fail-url',
+            RedirectParams::REDIRECT_MODE_PARENT_PAGE,
+            'https://redirect-success-url',
+            RedirectParams::REDIRECT_MODE_PARENT_PAGE,
+            'https://redirect-tokenize-url'
+        );
 
         $params->additionalParams = [
             'custom_field' => 'custom_value',

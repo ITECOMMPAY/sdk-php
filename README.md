@@ -58,25 +58,27 @@ $paymentPage = new PaymentPage(
     
     /* 
      * Parameters that should be ignored when generating the signature (optional).
-     * By default, the `frame_mode` parameter and any parameters starting with an underscore (`_`) are ignored.
+     * By default, the `signature`, `frame_mode` and any parameters starting with an underscore (`_`) are ignored.
      */
     ['custom_param']
 );
 ```
 
-### Setting recurring parameters
+### Setting parameters
 
 ```php
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\PaymentPage;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
-use Ecommpay\PaymentPage\Dto\RecurringParams;
+use Ecommpay\PaymentPage\Dto\CustomerParams;
+use Ecommpay\PaymentPage\Dto\BillingParams;
 
 $paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
 $params = new PaymentParams(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
 
-$params->recurring = new RecurringParams(true, RecurringParams::TYPE_AUTO_PURCHASE);
+$params->customer = new CustomerParams('customer_112', 'Jane', 'Smith');
+$params->billing = new BillingParams('BR1 1AA', 'GB');
 
 $paymentUrl = $paymentPage->generatePaymentUrl($params);
 ```

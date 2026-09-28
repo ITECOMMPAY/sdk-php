@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Ecommpay\Validation\Rule;
 
 use Ecommpay\Validation\RuleInterface;
+use Ecommpay\Validation\ValidationContext;
 
-class Min implements RuleInterface
+final class Min implements RuleInterface
 {
     private int $min;
 
@@ -15,7 +16,7 @@ class Min implements RuleInterface
         $this->min = $min;
     }
 
-    public function validate(string $field, $value, object $dto): ?string
+    public function validate(string $field, $value, ValidationContext $context): ?string
     {
         if ($value === null) {
             return null;

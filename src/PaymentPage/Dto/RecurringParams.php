@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Ecommpay\PaymentPage\Dto;
 
-class RecurringParams
+final class RecurringParams
 {
     public const TYPE_REGULAR = 'R';
     public const TYPE_ONE_CLICK = 'C';

@@ -6,11 +6,11 @@ namespace Ecommpay;
 
 use Ecommpay\Exception\SignatureException;
 
-class Signer
+final class Signer
 {
     private const ITEMS_DELIMITER = ';';
     private const ALGORITHM = 'sha512';
-    private const DEFAULT_IGNORED_PARAMS = ['frame_mode'];
+    private const DEFAULT_IGNORED_PARAMS = ['signature', 'frame_mode'];
 
     private string $secretKey;
     private array $ignoredParams;
@@ -48,10 +48,6 @@ class Signer
                 );
             }
         }
-
-        // Remove signature from provided params anyway
-        unset($params['signature']);
-
         return hash_equals($this->sign($params), $signature);
     }
 

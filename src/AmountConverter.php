@@ -6,7 +6,7 @@ namespace Ecommpay;
 
 use Ecommpay\Exception\UnsupportedCurrencyException;
 
-class AmountConverter
+final class AmountConverter
 {
     private const EXPONENTS_PATH = __DIR__ . '/../resources/currency-exponents.php';
 

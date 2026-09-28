@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\Required;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -19,21 +20,21 @@ class RequiredTest extends TestCase
 
     public function testReturnsErrorMessageWhenValueIsNull(): void
     {
-        $result = $this->rule->validate('amount', null, new stdClass());
+        $result = $this->rule->validate('amount', null, new ValidationContext(new stdClass()));
 
         $this->assertSame('amount is required', $result);
     }
 
     public function testReturnsErrorMessageWhenValueIsEmptyString(): void
     {
-        $result = $this->rule->validate('currency', '', new stdClass());
+        $result = $this->rule->validate('currency', '', new ValidationContext(new stdClass()));
 
         $this->assertSame('currency is required', $result);
     }
 
     public function testReturnsNullWhenValueIsNonEmptyString(): void
     {
-        $result = $this->rule->validate('name', 'Alex', new stdClass());
+        $result = $this->rule->validate('name', 'Alex', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -43,7 +44,7 @@ class RequiredTest extends TestCase
      */
     public function testReturnsNullForValidValues($value): void
     {
-        $result = $this->rule->validate('field', $value, new stdClass());
+        $result = $this->rule->validate('field', $value, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }

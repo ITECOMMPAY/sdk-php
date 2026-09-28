@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Ecommpay\Validation\Rule;
 
 use Ecommpay\Validation\RuleInterface;
+use Ecommpay\Validation\ValidationContext;
 
-class Choice implements RuleInterface
+final class Choice implements RuleInterface
 {
     private array $choices;
 
@@ -15,7 +16,7 @@ class Choice implements RuleInterface
         $this->choices = $choices;
     }
 
-    public function validate(string $field, $value, object $dto): ?string
+    public function validate(string $field, $value, ValidationContext $context): ?string
     {
         if ($value !== null && !in_array($value, $this->choices, true)) {
             return sprintf('%s must be one of: %s', $field, implode(', ', $this->choices));

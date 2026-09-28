@@ -17,7 +17,7 @@ abstract class AbstractValidator
     /**
      * @throws ValidationException
      */
-    public function validate(object $dto, string $prefix = ''): void
+    public function validate(object $dto, string $prefix = '', ?ValidationContext $context = null): void
     {
         $errors = [];
 
@@ -27,14 +27,14 @@ abstract class AbstractValidator
 
             if ($rule instanceof Nested) {
                 try {
-                    $rule->validate($value, $path);
+                    $rule->validate($value, $path, $dto);
                 } catch (ValidationException $exception) {
                     $errors = array_merge($errors, $exception->getErrors());
                 }
                 continue;
             }
 
-            $error = $rule->validate($field, $value, $dto);
+            $error = $rule->validate($field, $value, $context ?? new ValidationContext($dto));
 
             if ($error !== null) {
                 $errors[$path][] = $error;

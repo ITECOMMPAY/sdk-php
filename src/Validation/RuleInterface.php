@@ -9,8 +9,8 @@ interface RuleInterface
     /**
      * @param string $field
      * @param mixed $value
-     * @param object $dto
+     * @param ValidationContext $context
      * @return string|null
      */
-    public function validate(string $field, $value, object $dto): ?string;
+    public function validate(string $field, $value, ValidationContext $context): ?string;
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\CountryCode;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -19,7 +20,7 @@ class CountryCodeTest extends TestCase
 
     public function testReturnsNullWhenValueIsNull(): void
     {
-        $result = $this->rule->validate('country', null, new stdClass());
+        $result = $this->rule->validate('country', null, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -29,7 +30,7 @@ class CountryCodeTest extends TestCase
      */
     public function testReturnsNullForValidCountryCode(string $code): void
     {
-        $result = $this->rule->validate('country', $code, new stdClass());
+        $result = $this->rule->validate('country', $code, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -49,7 +50,7 @@ class CountryCodeTest extends TestCase
      */
     public function testReturnsFormatErrorForInvalidCountryCode(string $code): void
     {
-        $result = $this->rule->validate('country', $code, new stdClass());
+        $result = $this->rule->validate('country', $code, new ValidationContext(new stdClass()));
 
         $this->assertSame(
             'country must be a valid ISO 3166-1 alpha-2 country code',

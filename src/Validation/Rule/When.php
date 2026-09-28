@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Ecommpay\Validation\Rule;
 
 use Ecommpay\Validation\RuleInterface;
+use Ecommpay\Validation\ValidationContext;
 
 /**
  * Applies a validation rule only when the given condition is satisfied
  */
-class When implements RuleInterface
+final class When implements RuleInterface
 {
     /**
      * @var callable
@@ -24,12 +25,12 @@ class When implements RuleInterface
         $this->rule = $rule;
     }
 
-    public function validate(string $field, $value, object $dto): ?string
+    public function validate(string $field, $value, ValidationContext $context): ?string
     {
-        if (!(($this->condition)($dto))) {
+        if (!(($this->condition)($context))) {
             return null;
         }
 
-        return $this->rule->validate($field, $value, $dto);
+        return $this->rule->validate($field, $value, $context);
     }
 }

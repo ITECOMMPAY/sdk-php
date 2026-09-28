@@ -14,8 +14,9 @@ use Ecommpay\Validation\Rule\Range;
 use Ecommpay\Validation\Rule\Required;
 use Ecommpay\Validation\Rule\Rules;
 use Ecommpay\Validation\Rule\When;
+use Ecommpay\Validation\ValidationContext;
 
-class RecurringParamsValidator extends AbstractValidator
+final class RecurringParamsValidator extends AbstractValidator
 {
     protected function rules(): array
     {
@@ -32,7 +33,7 @@ class RecurringParamsValidator extends AbstractValidator
             'startDate' => new Rules([
                 new DateFormat('d-m-Y'),
                 new When(
-                    fn (RecurringParams $params) => $params->scheduledPaymentId !== null,
+                    fn (ValidationContext $context) => $context->getCurrent()->scheduledPaymentId !== null,
                     new Required(),
                 ),
             ]),

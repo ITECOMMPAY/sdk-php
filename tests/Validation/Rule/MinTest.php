@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\Min;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -14,7 +15,7 @@ class MinTest extends TestCase
     {
         $rule = new Min(10);
 
-        $result = $rule->validate('amount', null, new stdClass());
+        $result = $rule->validate('amount', null, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -23,7 +24,7 @@ class MinTest extends TestCase
     {
         $rule = new Min(10);
 
-        $result = $rule->validate('amount', 10, new stdClass());
+        $result = $rule->validate('amount', 10, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -32,7 +33,7 @@ class MinTest extends TestCase
     {
         $rule = new Min(10);
 
-        $result = $rule->validate('amount', 15, new stdClass());
+        $result = $rule->validate('amount', 15, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -41,7 +42,7 @@ class MinTest extends TestCase
     {
         $rule = new Min(10);
 
-        $result = $rule->validate('amount', 5, new stdClass());
+        $result = $rule->validate('amount', 5, new ValidationContext(new stdClass()));
 
         $this->assertSame('amount must be greater than or equal to 10', $result);
     }
@@ -50,11 +51,11 @@ class MinTest extends TestCase
     {
         $rule = new Min(-5);
 
-        $this->assertNull($rule->validate('offset', -5, new stdClass()));
-        $this->assertNull($rule->validate('offset', 0, new stdClass()));
+        $this->assertNull($rule->validate('offset', -5, new ValidationContext(new stdClass())));
+        $this->assertNull($rule->validate('offset', 0, new ValidationContext(new stdClass())));
         $this->assertSame(
             'offset must be greater than or equal to -5',
-            $rule->validate('offset', -10, new stdClass()),
+            $rule->validate('offset', -10, new ValidationContext(new stdClass())),
         );
     }
 
@@ -62,10 +63,10 @@ class MinTest extends TestCase
     {
         $rule = new Min(0);
 
-        $this->assertNull($rule->validate('count', 0, new stdClass()));
+        $this->assertNull($rule->validate('count', 0, new ValidationContext(new stdClass())));
         $this->assertSame(
             'count must be greater than or equal to 0',
-            $rule->validate('count', -1, new stdClass()),
+            $rule->validate('count', -1, new ValidationContext(new stdClass())),
         );
     }
 
@@ -76,7 +77,7 @@ class MinTest extends TestCase
     {
         $rule = new Min(10);
 
-        $result = $rule->validate('amount', $value, new stdClass());
+        $result = $rule->validate('amount', $value, new ValidationContext(new stdClass()));
 
         $this->assertSame('amount must be an integer', $result);
     }

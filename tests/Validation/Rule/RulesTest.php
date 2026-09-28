@@ -6,6 +6,7 @@ namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\Rules;
 use Ecommpay\Validation\RuleInterface;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Ecommpay\Validation\Rule\Min;
@@ -17,7 +18,7 @@ class RulesTest extends TestCase
     {
         $rules = new Rules([]);
 
-        $result = $rules->validate('field', 'value', new stdClass());
+        $result = $rules->validate('field', 'value', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -32,7 +33,7 @@ class RulesTest extends TestCase
 
         $rules = new Rules([$ruleA, $ruleB]);
 
-        $result = $rules->validate('field', 'value', new stdClass());
+        $result = $rules->validate('field', 'value', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -44,7 +45,7 @@ class RulesTest extends TestCase
 
         $rules = new Rules([$rule]);
 
-        $result = $rules->validate('field', 'value', new stdClass());
+        $result = $rules->validate('field', 'value', new ValidationContext(new stdClass()));
 
         $this->assertSame('field is invalid', $result);
     }
@@ -59,7 +60,7 @@ class RulesTest extends TestCase
 
         $rules = new Rules([$failingRule, $secondRule]);
 
-        $result = $rules->validate('field', 'value', new stdClass());
+        $result = $rules->validate('field', 'value', new ValidationContext(new stdClass()));
 
         $this->assertSame('first error', $result);
     }
@@ -74,7 +75,7 @@ class RulesTest extends TestCase
 
         $rules = new Rules([$passingRule, $failingRule]);
 
-        $result = $rules->validate('field', 'value', new stdClass());
+        $result = $rules->validate('field', 'value', new ValidationContext(new stdClass()));
 
         $this->assertSame('second rule error', $result);
     }
@@ -92,7 +93,7 @@ class RulesTest extends TestCase
 
         $rules = new Rules([$passingRule, $failingRule, $neverCalledRule]);
 
-        $result = $rules->validate('field', 'value', new stdClass());
+        $result = $rules->validate('field', 'value', new ValidationContext(new stdClass()));
 
         $this->assertSame('error at second position', $result);
     }
@@ -106,12 +107,12 @@ class RulesTest extends TestCase
         $rule
             ->expects($this->once())
             ->method('validate')
-            ->with('amount', 100, $dto)
+            ->with('amount', 100, new ValidationContext($dto))
             ->willReturn(null);
 
         $rules = new Rules([$rule]);
 
-        $rules->validate('amount', 100, $dto);
+        $rules->validate('amount', 100, new ValidationContext($dto));
     }
 
     public function testAllRulesReceiveSameFieldValueAndDtoWhenNoFailureOccurs(): void
@@ -122,19 +123,19 @@ class RulesTest extends TestCase
         $ruleA
             ->expects($this->once())
             ->method('validate')
-            ->with('email', 'test@example.com', $dto)
+            ->with('email', 'test@example.com', new ValidationContext($dto))
             ->willReturn(null);
 
         $ruleB = $this->createMock(RuleInterface::class);
         $ruleB
             ->expects($this->once())
             ->method('validate')
-            ->with('email', 'test@example.com', $dto)
+            ->with('email', 'test@example.com', new ValidationContext($dto))
             ->willReturn(null);
 
         $rules = new Rules([$ruleA, $ruleB]);
 
-        $result = $rules->validate('email', 'test@example.com', $dto);
+        $result = $rules->validate('email', 'test@example.com', new ValidationContext($dto));
 
         $this->assertNull($result);
     }
@@ -146,11 +147,11 @@ class RulesTest extends TestCase
             new Range(1, 100),
         ]);
 
-        $this->assertNull($rules->validate('amount', 50, new stdClass()));
+        $this->assertNull($rules->validate('amount', 50, new ValidationContext(new stdClass())));
 
         $this->assertSame(
             'amount must be greater than or equal to 1',
-            $rules->validate('amount', 0, new stdClass()),
+            $rules->validate('amount', 0, new ValidationContext(new stdClass())),
         );
     }
 }

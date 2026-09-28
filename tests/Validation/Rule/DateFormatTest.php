@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\DateFormat;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -14,7 +15,7 @@ class DateFormatTest extends TestCase
     {
         $rule = new DateFormat('Y-m-d');
 
-        $result = $rule->validate('birth_date', null, new stdClass());
+        $result = $rule->validate('birth_date', null, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -26,7 +27,7 @@ class DateFormatTest extends TestCase
     {
         $rule = new DateFormat('Y-m-d');
 
-        $result = $rule->validate('birth_date', $value, new stdClass());
+        $result = $rule->validate('birth_date', $value, new ValidationContext(new stdClass()));
 
         $this->assertSame('birth_date must be a string', $result);
     }
@@ -46,7 +47,7 @@ class DateFormatTest extends TestCase
     {
         $rule = new DateFormat('Y-m-d');
 
-        $result = $rule->validate('birth_date', '2023-06-15', new stdClass());
+        $result = $rule->validate('birth_date', '2023-06-15', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -55,7 +56,7 @@ class DateFormatTest extends TestCase
     {
         $rule = new DateFormat('Y-m-d H:i:s');
 
-        $result = $rule->validate('created_at', '2023-06-15 14:30:00', new stdClass());
+        $result = $rule->validate('created_at', '2023-06-15 14:30:00', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -64,7 +65,7 @@ class DateFormatTest extends TestCase
     {
         $rule = new DateFormat('Y-m-d');
 
-        $result = $rule->validate('birth_date', 'not-a-date', new stdClass());
+        $result = $rule->validate('birth_date', 'not-a-date', new ValidationContext(new stdClass()));
 
         $this->assertSame('birth_date must match format Y-m-d', $result);
     }
@@ -73,7 +74,7 @@ class DateFormatTest extends TestCase
     {
         $rule = new DateFormat('Y-m-d');
 
-        $result = $rule->validate('birth_date', '2023/06/15', new stdClass());
+        $result = $rule->validate('birth_date', '2023/06/15', new ValidationContext(new stdClass()));
 
         $this->assertSame('birth_date must match format Y-m-d', $result);
     }
@@ -84,7 +85,7 @@ class DateFormatTest extends TestCase
 
         // DateTime::createFromFormat can roll the 32nd day into the next month,
         // but formatting it back will not match the original string
-        $result = $rule->validate('birth_date', '2023-06-32', new stdClass());
+        $result = $rule->validate('birth_date', '2023-06-32', new ValidationContext(new stdClass()));
 
         $this->assertSame('birth_date must match format Y-m-d', $result);
     }
@@ -95,7 +96,7 @@ class DateFormatTest extends TestCase
 
         // createFromFormat can parse '2023-6-15', but formatting it back will produce '2023-06-15',
         // which will not match the original string
-        $result = $rule->validate('birth_date', '2023-6-15', new stdClass());
+        $result = $rule->validate('birth_date', '2023-6-15', new ValidationContext(new stdClass()));
 
         $this->assertSame('birth_date must match format Y-m-d', $result);
     }
@@ -104,7 +105,7 @@ class DateFormatTest extends TestCase
     {
         $rule = new DateFormat('Y-m-d');
 
-        $result = $rule->validate('birth_date', '2023-06-15extra', new stdClass());
+        $result = $rule->validate('birth_date', '2023-06-15extra', new ValidationContext(new stdClass()));
 
         $this->assertSame('birth_date must match format Y-m-d', $result);
     }

@@ -21,7 +21,7 @@ class NestedTest extends TestCase
 
         $rule = new Nested($validator, false);
 
-        $rule->validate(null, 'recurring');
+        $rule->validate(null, 'recurring', new stdClass());
 
         // If no exception is thrown and the method completes without errors, the test passes
         $this->addToAssertionCount(1);
@@ -34,7 +34,7 @@ class NestedTest extends TestCase
 
         $rule = new Nested($validator); // required is false by default
 
-        $rule->validate(null, 'recurring');
+        $rule->validate(null, 'recurring', new stdClass());
 
         $this->addToAssertionCount(1);
     }
@@ -48,7 +48,7 @@ class NestedTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        $rule->validate(null, 'recurring');
+        $rule->validate(null, 'recurring', new stdClass());
     }
 
     public function testValidationExceptionContainsCorrectFieldAndMessageWhenRequired(): void
@@ -57,7 +57,7 @@ class NestedTest extends TestCase
         $rule = new Nested($validator, true);
 
         try {
-            $rule->validate(null, 'recurring');
+            $rule->validate(null, 'recurring', new stdClass());
             $this->fail('Expected ValidationException was not thrown');
         } catch (ValidationException $e) {
             $errors = $e->getErrors();
@@ -78,7 +78,7 @@ class NestedTest extends TestCase
 
         $rule = new Nested($validator, false);
 
-        $rule->validate($dto, 'recurring');
+        $rule->validate($dto, 'recurring', new stdClass());
     }
 
     public function testPropagatesExceptionThrownByNestedValidator(): void
@@ -95,6 +95,6 @@ class NestedTest extends TestCase
 
         $this->expectException(ValidationException::class);
 
-        $rule->validate($dto, 'recurring');
+        $rule->validate($dto, 'recurring', new stdClass());
     }
 }

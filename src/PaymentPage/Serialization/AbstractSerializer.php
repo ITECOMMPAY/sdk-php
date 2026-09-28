@@ -9,7 +9,7 @@ use JsonException;
 
 abstract class AbstractSerializer
 {
-    protected function convertDtoToArray(object $dto): array
+    protected function convertDtoToArray(object $dto, ?string $prefix = null): array
     {
         $result = [];
 
@@ -22,7 +22,8 @@ abstract class AbstractSerializer
                 $value = (int)$value;
             }
 
-            $result[$this->toSnakeCase($key)] = $value;
+            $snakeKey = ($prefix ?: '') . $this->toSnakeCase($key);
+            $result[$snakeKey] = $value;
         }
 
         return $result;

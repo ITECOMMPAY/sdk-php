@@ -6,6 +6,7 @@ namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\When;
 use Ecommpay\Validation\RuleInterface;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Ecommpay\Validation\Rule\Required;
@@ -19,7 +20,7 @@ class WhenTest extends TestCase
 
         $when = new When(fn () => false, $innerRule);
 
-        $result = $when->validate('amount', 100, new stdClass());
+        $result = $when->validate('amount', 100, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -32,12 +33,12 @@ class WhenTest extends TestCase
         $innerRule
             ->expects($this->once())
             ->method('validate')
-            ->with('amount', 100, $dto)
+            ->with('amount', 100, new ValidationContext($dto))
             ->willReturn(null);
 
         $when = new When(fn () => true, $innerRule);
 
-        $result = $when->validate('amount', 100, $dto);
+        $result = $when->validate('amount', 100, new ValidationContext($dto));
 
         $this->assertNull($result);
     }
@@ -49,7 +50,7 @@ class WhenTest extends TestCase
 
         $when = new When(fn () => true, $innerRule);
 
-        $result = $when->validate('amount', null, new stdClass());
+        $result = $when->validate('amount', null, new ValidationContext(new stdClass()));
 
         $this->assertSame('amount is required', $result);
     }
@@ -60,8 +61,8 @@ class WhenTest extends TestCase
         $dto->type = 'card';
 
         $receivedDto = null;
-        $condition = function ($passedDto) use (&$receivedDto) {
-            $receivedDto = $passedDto;
+        $condition = function (ValidationContext $context) use (&$receivedDto) {
+            $receivedDto = $context->getCurrent();
             return true;
         };
 
@@ -69,7 +70,7 @@ class WhenTest extends TestCase
         $innerRule->method('validate')->willReturn(null);
 
         $when = new When($condition, $innerRule);
-        $when->validate('field', 'value', $dto);
+        $when->validate('field', 'value', new ValidationContext($dto));
 
         $this->assertSame($dto, $receivedDto);
     }
@@ -79,7 +80,7 @@ class WhenTest extends TestCase
         $dto = new stdClass();
         $dto->type = 'card';
 
-        $condition = fn (object $dto) => $dto->type === 'card';
+        $condition = fn (ValidationContext $context) => $context->getCurrent()->type === 'card';
 
         $innerRule = $this->createMock(RuleInterface::class);
         $innerRule
@@ -88,7 +89,7 @@ class WhenTest extends TestCase
             ->willReturn('card_number is required');
 
         $when = new When($condition, $innerRule);
-        $result = $when->validate('card_number', null, $dto);
+        $result = $when->validate('card_number', null, new ValidationContext($dto));
 
         $this->assertSame('card_number is required', $result);
     }
@@ -98,13 +99,13 @@ class WhenTest extends TestCase
         $dto = new stdClass();
         $dto->type = 'wallet';
 
-        $condition = fn (object $dto) => $dto->type === 'card';
+        $condition = fn (ValidationContext $context) => $context->getCurrent()->type === 'card';
 
         $innerRule = $this->createMock(RuleInterface::class);
         $innerRule->expects($this->never())->method('validate');
 
         $when = new When($condition, $innerRule);
-        $result = $when->validate('card_number', null, $dto);
+        $result = $when->validate('card_number', null, new ValidationContext($dto));
 
         $this->assertNull($result);
     }
@@ -116,14 +117,14 @@ class WhenTest extends TestCase
         $dto = new stdClass();
         $dto->paymentMethod = 'card';
 
-        $condition = fn (object $dto) => $dto->paymentMethod === 'card';
+        $condition = fn (ValidationContext $context) => $context->getCurrent()->paymentMethod === 'card';
         $when = new When($condition, $required);
 
-        $resultWhenApplicable = $when->validate('card_number', null, $dto);
+        $resultWhenApplicable = $when->validate('card_number', null, new ValidationContext($dto));
         $this->assertSame('card_number is required', $resultWhenApplicable);
 
         $dto->paymentMethod = 'wallet';
-        $resultWhenNotApplicable = $when->validate('card_number', null, $dto);
+        $resultWhenNotApplicable = $when->validate('card_number', null, new ValidationContext($dto));
         $this->assertNull($resultWhenNotApplicable);
     }
 }

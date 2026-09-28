@@ -11,7 +11,7 @@ use Ecommpay\PaymentPage\Serialization\PaymentParamsSerializer;
 use Ecommpay\PaymentPage\Validation\PaymentParamsValidator;
 use Ecommpay\Signer;
 
-class PaymentPage
+final class PaymentPage
 {
     private const DEFAULT_BASE_URL = 'https://paymentpage.ecommpay.com';
 

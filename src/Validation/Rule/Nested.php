@@ -6,11 +6,12 @@ namespace Ecommpay\Validation\Rule;
 
 use Ecommpay\Validation\AbstractValidator;
 use Ecommpay\Exception\ValidationException;
+use Ecommpay\Validation\ValidationContext;
 
 /**
  * Validates a nested DTO using the specified validator
  */
-class Nested
+final class Nested
 {
     private AbstractValidator $validator;
     private bool $required;
@@ -24,7 +25,7 @@ class Nested
     /**
      * @throws ValidationException
      */
-    public function validate(?object $dto, string $field): void
+    public function validate(?object $dto, string $field, object $parent): void
     {
         if ($dto === null) {
             if ($this->required) {
@@ -37,6 +38,6 @@ class Nested
             return;
         }
 
-        $this->validator->validate($dto, $field);
+        $this->validator->validate($dto, $field, new ValidationContext($dto, $parent));
     }
 }

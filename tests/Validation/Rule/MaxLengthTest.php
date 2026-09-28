@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Validation\Rule;
 
 use Ecommpay\Validation\Rule\MaxLength;
+use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -14,7 +15,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(10);
 
-        $result = $rule->validate('name', null, new stdClass());
+        $result = $rule->validate('name', null, new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -26,7 +27,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(10);
 
-        $result = $rule->validate('name', $value, new stdClass());
+        $result = $rule->validate('name', $value, new ValidationContext(new stdClass()));
 
         $this->assertSame('name must be a string', $result);
     }
@@ -46,7 +47,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(10);
 
-        $result = $rule->validate('name', 'short', new stdClass());
+        $result = $rule->validate('name', 'short', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -55,7 +56,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(5);
 
-        $result = $rule->validate('name', 'exact', new stdClass());
+        $result = $rule->validate('name', 'exact', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -64,7 +65,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(5);
 
-        $result = $rule->validate('name', 'too-long', new stdClass());
+        $result = $rule->validate('name', 'too-long', new ValidationContext(new stdClass()));
 
         $this->assertSame('name must not be longer than 5 characters', $result);
     }
@@ -73,7 +74,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(5);
 
-        $result = $rule->validate('name', '', new stdClass());
+        $result = $rule->validate('name', '', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }
@@ -82,7 +83,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(5);
 
-        $result = $rule->validate('name', 'Привет', new stdClass());
+        $result = $rule->validate('name', 'Привет', new ValidationContext(new stdClass()));
 
         $this->assertSame('name must not be longer than 5 characters', $result);
     }
@@ -91,7 +92,7 @@ class MaxLengthTest extends TestCase
     {
         $rule = new MaxLength(6);
 
-        $result = $rule->validate('name', 'Привет', new stdClass());
+        $result = $rule->validate('name', 'Привет', new ValidationContext(new stdClass()));
 
         $this->assertNull($result);
     }

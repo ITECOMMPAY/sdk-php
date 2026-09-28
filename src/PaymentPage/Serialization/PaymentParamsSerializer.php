@@ -8,7 +8,7 @@ use Ecommpay\Exception\SerializationException;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
 use Ecommpay\Version;
 
-class PaymentParamsSerializer extends AbstractSerializer
+final class PaymentParamsSerializer extends AbstractSerializer
 {
     private const INTERFACE_TYPE = 23;
 
@@ -40,6 +40,27 @@ class PaymentParamsSerializer extends AbstractSerializer
             $data['recurring'] = $this->convertArrayToJson(
                 $this->convertDtoToArray($params->recurring),
             );
+        }
+
+        if ($params->customer !== null) {
+            $data = array_merge(
+                $data,
+                $this->convertDtoToArray($params->customer, 'customer_')
+            );
+            unset($data['customer']);
+        }
+
+        if ($params->billing !== null) {
+            $data = array_merge(
+                $data,
+                $this->convertDtoToArray($params->billing, 'billing_')
+            );
+            unset($data['billing']);
+        }
+
+        if ($params->redirect !== null) {
+            unset($data['redirect']);
+            $data = array_merge($data, $this->convertDtoToArray($params->redirect));
         }
 
         $this->assertNoRawObjects($data);

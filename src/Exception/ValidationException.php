@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Ecommpay\Exception;
 
-class ValidationException extends EcommpayException
+final class ValidationException extends EcommpayException
 {
     private array $errors;
 
