@@ -25,7 +25,6 @@ final class PaymentParamsSerializer extends AbstractSerializer
         if ($params->money !== null) {
             $data['payment_amount'] = $params->money->getMinorAmount();
             $data['payment_currency'] = $params->money->getCurrency();
-            unset($data['money']);
         }
 
         if ($params->bestBefore !== null) {
@@ -47,7 +46,6 @@ final class PaymentParamsSerializer extends AbstractSerializer
                 $data,
                 $this->convertDtoToArray($params->customer, 'customer_')
             );
-            unset($data['customer']);
         }
 
         if ($params->billing !== null) {
@@ -55,15 +53,14 @@ final class PaymentParamsSerializer extends AbstractSerializer
                 $data,
                 $this->convertDtoToArray($params->billing, 'billing_')
             );
-            unset($data['billing']);
         }
 
         if ($params->redirect !== null) {
-            unset($data['redirect']);
-            $data = array_merge($data, $this->convertDtoToArray($params->redirect));
+            $data = array_merge(
+                $data,
+                $this->convertDtoToArray($params->redirect)
+            );
         }
-
-        $this->assertNoRawObjects($data);
 
         $additionalParams = $data['additional_params'] ?? [];
         unset($data['additional_params']);

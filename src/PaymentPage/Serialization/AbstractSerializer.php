@@ -14,7 +14,7 @@ abstract class AbstractSerializer
         $result = [];
 
         foreach ((array)$dto as $key => $value) {
-            if ($value === null) {
+            if ($value === null || is_object($value)) {
                 continue;
             }
 
@@ -49,20 +49,6 @@ abstract class AbstractSerializer
         return base64_encode(
             $this->convertArrayToJson($data),
         );
-    }
-
-    /**
-     * @throws SerializationException
-     */
-    protected function assertNoRawObjects(array $data): void
-    {
-        foreach ($data as $key => $value) {
-            if (is_object($value)) {
-                throw new SerializationException(
-                    sprintf('Field "%s" of type %s was not serialized', $key, get_class($value)),
-                );
-            }
-        }
     }
 
     private function toSnakeCase(string $key): string

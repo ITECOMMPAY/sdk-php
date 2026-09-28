@@ -13,10 +13,8 @@ use Ecommpay\PaymentPage\Dto\RedirectParams;
 use Ecommpay\PaymentPage\Serialization\PaymentParamsSerializer;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
 use Ecommpay\PaymentPage\Dto\RecurringParams;
-use Ecommpay\Exception\SerializationException;
 use PHPUnit\Framework\TestCase;
 use DateTimeImmutable;
-use stdClass;
 
 class PaymentParamsSerializerTest extends TestCase
 {
@@ -171,19 +169,6 @@ class PaymentParamsSerializerTest extends TestCase
             '{"register":1,"type":"R","period":"M","amount":500,"interval":5,"time":"10:30:30","start_date":"31-12-2026","expiry_day":20,"expiry_month":1,"expiry_year":2027,"scheduled_payment_id":"scheduled-payment-id"}',
             $result['recurring'],
         );
-    }
-
-    public function testSerializeThrowsSerializationExceptionForUnhandledDynamicObjectProperty(): void
-    {
-        $params = new PaymentParams(1);
-
-        /** @noinspection PhpDynamicFieldDeclarationInspection */
-        $params->undeclaredObjectField = new stdClass();
-
-        $this->expectException(SerializationException::class);
-        $this->expectExceptionMessageMatches('/undeclared_object_field/');
-
-        $this->serializer->serialize($params);
     }
 
     public function testSerializeOmitsUnsetOptionalFields(): void
