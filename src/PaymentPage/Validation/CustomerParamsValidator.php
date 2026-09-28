@@ -32,6 +32,7 @@ final class CustomerParamsValidator extends AbstractValidator
             'state' => new MaxLength(255),
             'city' => new MaxLength(255),
             'id' => new When(
+                /** @psalm-suppress PossiblyNullPropertyFetch */
                 static fn (ValidationContext $context) => in_array(
                     $context->getParent()->mode,
                     [PaymentParams::MODE_CARD_TOKENIZE, PaymentParams::MODE_PAYOUT],
@@ -41,6 +42,7 @@ final class CustomerParamsValidator extends AbstractValidator
             ),
             'email' => new Rules([
                 new When(
+                    /** @psalm-suppress PossiblyNullPropertyFetch */
                     static fn (ValidationContext $context) => $context->getParent()->mode === PaymentParams::MODE_PAYOUT,
                     new Required(),
                 ),

@@ -9,6 +9,9 @@ use JsonException;
 
 abstract class AbstractSerializer
 {
+    /**
+     * @throws SerializationException
+     */
     protected function convertDtoToArray(object $dto, ?string $prefix = null): array
     {
         $result = [];
@@ -22,7 +25,7 @@ abstract class AbstractSerializer
                 $value = (int)$value;
             }
 
-            $snakeKey = ($prefix ?: '') . $this->toSnakeCase($key);
+            $snakeKey = ($prefix !== null ? $prefix : '') . $this->toSnakeCase($key);
             $result[$snakeKey] = $value;
         }
 
@@ -51,8 +54,15 @@ abstract class AbstractSerializer
         );
     }
 
+    /**
+     * @throws SerializationException
+     */
     private function toSnakeCase(string $key): string
     {
-        return strtolower(preg_replace('/(?<!^)[A-Z]/', '_$0', $key));
+        $snakeCaseKey = preg_replace('/(?<!^)[A-Z]/', '_$0', $key);
+        if ($snakeCaseKey === null) {
+            throw new SerializationException('Could not convert key to snake case');
+        }
+        return strtolower($snakeCaseKey);
     }
 }

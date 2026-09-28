@@ -26,6 +26,7 @@ final class Signer
     public function sign(array $params): string
     {
         $stringToSign = implode(self::ITEMS_DELIMITER, $this->prepareParams($params));
+        /** @psalm-suppress PossiblyFalseArgument */
         return base64_encode(
             hash_hmac(self::ALGORITHM, $stringToSign, $this->secretKey, true),
         );
@@ -51,6 +52,12 @@ final class Signer
         return hash_equals($this->sign($params), $signature);
     }
 
+    /**
+     * @param array<string, mixed> $params
+     * @param string $prefix
+     * @param bool $sort
+     * @return array
+     */
     private function prepareParams(array $params, string $prefix = '', bool $sort = true): array
     {
         $paramsToSign = [];

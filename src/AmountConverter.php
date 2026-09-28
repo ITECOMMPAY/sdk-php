@@ -17,6 +17,7 @@ final class AmountConverter
 
     public function __construct()
     {
+        /** @psalm-suppress UnresolvableInclude */
         $this->exponents = require self::EXPONENTS_PATH;
     }
 
