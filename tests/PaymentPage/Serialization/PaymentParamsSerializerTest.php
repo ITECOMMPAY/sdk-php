@@ -9,6 +9,7 @@ namespace Tests\PaymentPage\Serialization;
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\Dto\BillingParams;
 use Ecommpay\PaymentPage\Dto\CustomerParams;
+use Ecommpay\PaymentPage\Dto\RecipientParams;
 use Ecommpay\PaymentPage\Dto\RedirectParams;
 use Ecommpay\PaymentPage\Serialization\PaymentParamsSerializer;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
@@ -27,7 +28,12 @@ class PaymentParamsSerializerTest extends TestCase
 
     public function testSerialize(): void
     {
-        $params = new PaymentParams(123, 'test-payment-123', Money::fromMajor(10, 'USD'));
+        $params = new PaymentParams(
+            123,
+            'test-payment-123',
+            Money::fromMajor(10, 'USD')
+        );
+
         $params->accountToken = 'account-token';
         $params->operationType = PaymentParams::OPERATION_TYPE_SALE;
         $params->cssModalWrap = 'css-modal-wrap';
@@ -77,6 +83,21 @@ class PaymentParamsSerializerTest extends TestCase
             'https://redirect-tokenize-url'
         );
 
+        $params->recipient = new RecipientParams(
+            'Via Dietro Duomo 36',
+            'Fran Petrarca',
+            'Padova',
+            'IT',
+            '12-12-1990',
+            'Fran',
+            'Petrarca',
+            '4314220000000056',
+            'AK',
+            'ON',
+            'WID20071304',
+            'Fran Petrarca'
+        );
+
         $params->additionalParams = [
             'custom_field' => 'custom_value',
         ];
@@ -108,6 +129,13 @@ class PaymentParamsSerializerTest extends TestCase
             $result['booking_info'],
         );
         $this->assertSame('2024-01-01T12:00:00+00:00', $result['best_before']);
+        $this->assertArrayNotHasKey('additional_params', $result);
+        $this->assertSame('custom_value', $result['custom_field']);
+        $this->assertSame('{"id":23}', $result['interface_type']);
+        $this->assertArrayHasKey('_sdk_version', $result);
+        $this->assertIsString($result['_sdk_version']);
+
+        // Customer
         $this->assertSame('john-doe', $result['customer_id']);
         $this->assertSame('John', $result['customer_first_name']);
         $this->assertSame('Doe', $result['customer_last_name']);
@@ -118,22 +146,35 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame('Miami', $result['customer_city']);
         $this->assertSame('01-01-2000', $result['customer_day_of_birth']);
         $this->assertSame(12345, $result['customer_ssn']);
+
+        // Billing
         $this->assertSame('12345', $result['billing_postal']);
         $this->assertSame('US', $result['billing_country']);
         $this->assertSame('FL', $result['billing_region']);
         $this->assertSame('Miami', $result['billing_city']);
         $this->assertSame('824 NW 2nd AveMiami, FL 33136', $result['billing_address']);
+
+        // Redirect
         $this->assertSame('iframe', $result['redirect_fail_mode']);
         $this->assertSame('https://redirect-fail-url', $result['redirect_fail_url']);
         $this->assertSame('parent_page', $result['redirect_success_mode']);
         $this->assertSame('https://redirect-success-url', $result['redirect_success_url']);
         $this->assertSame('parent_page', $result['redirect_tokenize_mode']);
         $this->assertSame('https://redirect-tokenize-url', $result['redirect_tokenize_url']);
-        $this->assertArrayNotHasKey('additional_params', $result);
-        $this->assertSame('custom_value', $result['custom_field']);
-        $this->assertSame('{"id":23}', $result['interface_type']);
-        $this->assertArrayHasKey('_sdk_version', $result);
-        $this->assertIsString($result['_sdk_version']);
+
+        // Recipient
+        $this->assertSame('Via Dietro Duomo 36', $result['recipient_address']);
+        $this->assertSame('Fran Petrarca', $result['recipient_card_holder']);
+        $this->assertSame('Padova', $result['recipient_city']);
+        $this->assertSame('IT', $result['recipient_country']);
+        $this->assertSame('12-12-1990', $result['recipient_day_of_birth']);
+        $this->assertSame('Fran', $result['recipient_first_name']);
+        $this->assertSame('Petrarca', $result['recipient_last_name']);
+        $this->assertSame('4314220000000056', $result['recipient_pan']);
+        $this->assertSame('AK', $result['recipient_state']);
+        $this->assertSame('ON', $result['recipient_state_code']);
+        $this->assertSame('WID20071304', $result['recipient_wallet_id']);
+        $this->assertSame('Fran Petrarca', $result['recipient_wallet_owner']);
     }
 
     public function testSerializeOmitsRecurringWhenNull(): void

@@ -52,6 +52,7 @@ final class PaymentParams
     public ?CustomerParams $customer = null;
     public ?BillingParams $billing = null;
     public ?RedirectParams $redirect = null;
+    public ?RecipientParams $recipient = null;
     public ?array $additionalParams = [];
 
     public function __construct(
@@ -78,6 +79,7 @@ final class PaymentParams
         ?CustomerParams $customer = null,
         ?BillingParams $billing = null,
         ?RedirectParams $redirect = null,
+        ?RecipientParams $recipient = null,
         ?array $additionalParams = null
     ) {
         $this->projectId = $projectId;
@@ -103,6 +105,7 @@ final class PaymentParams
         $this->customer = $customer;
         $this->billing = $billing;
         $this->redirect = $redirect;
+        $this->recipient = $recipient;
         $this->additionalParams = $additionalParams;
     }
 }
