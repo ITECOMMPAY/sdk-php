@@ -68,6 +68,7 @@ class PaymentParamsSerializerTest extends TestCase
             '12345',
             'US',
             'FL',
+            'DOR',
             'Miami',
             '824 NW 2nd AveMiami, FL 33136'
         );
@@ -177,6 +178,7 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame('12345', $result['billing_postal']);
         $this->assertSame('US', $result['billing_country']);
         $this->assertSame('FL', $result['billing_region']);
+        $this->assertSame('DOR', $result['billing_region_code']);
         $this->assertSame('Miami', $result['billing_city']);
         $this->assertSame('824 NW 2nd AveMiami, FL 33136', $result['billing_address']);
 
