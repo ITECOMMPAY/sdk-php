@@ -42,24 +42,18 @@ final class PaymentParamsSerializer extends AbstractSerializer
         }
 
         if ($params->customer !== null) {
-            $data = array_merge(
-                $data,
-                $this->convertDtoToArray($params->customer, 'customer_')
-            );
+            $data += (new CustomerParamsSerializer())->serialize($params->customer);
         }
 
         if ($params->billing !== null) {
-            $data = array_merge(
-                $data,
-                $this->convertDtoToArray($params->billing, 'billing_')
+            $data += $this->withPrefix(
+                'billing_',
+                $this->convertDtoToArray($params->billing)
             );
         }
 
         if ($params->redirect !== null) {
-            $data = array_merge(
-                $data,
-                $this->convertDtoToArray($params->redirect)
-            );
+            $data += $this->convertDtoToArray($params->redirect);
         }
 
         $additionalParams = $data['additional_params'] ?? [];

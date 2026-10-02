@@ -16,6 +16,16 @@ final class CustomerParams
     public ?string $city = null;
     public ?string $dayOfBirth = null;
     public ?int $ssn = null;
+    public ?string $address = null;
+    public ?string $accountNumber = null;
+    public ?string $birthplace = null;
+    public ?string $identificationLevel = null;
+    public ?string $middleName = null;
+    public ?string $street = null;
+    public ?string $zip = null;
+    public ?array $accountInfo = null;
+    public ?array $mpiResult = null;
+    public ?array $shipping = null;
 
     public function __construct(
         ?string $id = null,
@@ -27,7 +37,17 @@ final class CustomerParams
         ?string $state = null,
         ?string $city = null,
         ?string $dayOfBirth = null,
-        ?int $ssn = null
+        ?int $ssn = null,
+        ?string $address = null,
+        ?string $accountNumber = null,
+        ?string $birthplace = null,
+        ?string $identificationLevel = null,
+        ?string $middleName = null,
+        ?string $street = null,
+        ?string $zip = null,
+        ?array $accountInfo = null,
+        ?array $mpiResult = null,
+        ?array $shipping = null
     ) {
         $this->id = $id;
         $this->firstName = $firstName;
@@ -39,5 +59,15 @@ final class CustomerParams
         $this->city = $city;
         $this->dayOfBirth = $dayOfBirth;
         $this->ssn = $ssn;
+        $this->address = $address;
+        $this->accountNumber = $accountNumber;
+        $this->birthplace = $birthplace;
+        $this->identificationLevel = $identificationLevel;
+        $this->middleName = $middleName;
+        $this->street = $street;
+        $this->zip = $zip;
+        $this->accountInfo = $accountInfo;
+        $this->mpiResult = $mpiResult;
+        $this->shipping = $shipping;
     }
 }

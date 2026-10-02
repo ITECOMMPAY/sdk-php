@@ -48,6 +48,12 @@ final class CustomerParamsValidator extends AbstractValidator
                 ),
                 new Email(),
             ]),
+            'address' => new MaxLength(255),
+            'birthplace' => new MaxLength(255),
+            'identificationLevel' => new MaxLength(255),
+            'middleName' => new MaxLength(255),
+            'street' => new MaxLength(255),
+            'zip' => new MaxLength(10),
         ];
     }
 }

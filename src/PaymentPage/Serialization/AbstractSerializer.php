@@ -12,12 +12,17 @@ abstract class AbstractSerializer
     /**
      * @throws SerializationException
      */
-    protected function convertDtoToArray(object $dto, ?string $prefix = null): array
+    protected function convertDtoToArray(object $dto): array
     {
         $result = [];
 
-        foreach ((array)$dto as $key => $value) {
-            if ($value === null || is_object($value)) {
+        foreach (get_object_vars($dto) as $key => $value) {
+            if ($value === null) {
+                continue;
+            }
+
+            // Skip nested objects - serialize it separately
+            if (is_object($value)) {
                 continue;
             }
 
@@ -25,8 +30,7 @@ abstract class AbstractSerializer
                 $value = (int)$value;
             }
 
-            $snakeKey = ($prefix !== null ? $prefix : '') . $this->toSnakeCase($key);
-            $result[$snakeKey] = $value;
+            $result[$this->toSnakeCase($key)] = $value;
         }
 
         return $result;
@@ -64,5 +68,14 @@ abstract class AbstractSerializer
             throw new SerializationException('Could not convert key to snake case');
         }
         return strtolower($snakeCaseKey);
+    }
+
+    protected function withPrefix(string $prefix, array $data): array
+    {
+        $result = [];
+        foreach ($data as $key => $value) {
+            $result[$prefix . $key] = $value;
+        }
+        return $result;
     }
 }
