@@ -7,8 +7,10 @@ declare(strict_types=1);
 namespace Tests\PaymentPage\Serialization;
 
 use Ecommpay\Money;
+use Ecommpay\PaymentPage\Dto\AvsParams;
 use Ecommpay\PaymentPage\Dto\BillingParams;
 use Ecommpay\PaymentPage\Dto\CustomerParams;
+use Ecommpay\PaymentPage\Dto\IdentifyDocParams;
 use Ecommpay\PaymentPage\Dto\MerchantParams;
 use Ecommpay\PaymentPage\Dto\RecipientParams;
 use Ecommpay\PaymentPage\Dto\RedirectParams;
@@ -40,15 +42,86 @@ class PaymentParamsSerializerTest extends TestCase
         $payment->operationType = PaymentParams::OPERATION_TYPE_SALE;
         $payment->cssModalWrap = 'css-modal-wrap';
         $payment->forcePaymentMethod = 'card';
+        $payment->forcePaymentGroup = 'openbanking';
         $payment->languageCode = 'EN';
         $payment->mode = PaymentParams::MODE_PURCHASE;
         $payment->targetElement = 'target-element';
         $payment->paymentExtraParam = 'payment-extra-param';
         $payment->paymentDescription = 'test payment';
         $payment->regionCode = 'US';
+        $payment->debtAccount = 'an9876170i';
+        $payment->cardHolder = 'John Doe';
+        $payment->uuid = 'Lm3V9lmykig2d51Z/2Yrnue9+o5GTkVvY/sRDLKAnSS+AagnGCJ1nsPg==';
+        $payment->hide = 'card, cup-union';
+        $payment->motoType = 2;
+        $payment->styleId = 6123;
         $payment->closeOnMissclick = true;
         $payment->forceAcsNewWindow = false;
+        $payment->allowPartialApproval = true;
         $payment->bookingInfo = ['room' => '101', 'nights' => 3];
+
+        $receiptData = [
+            'positions' => [
+                [
+                    'quantity' => 3,
+                    'amount' => 10000,
+                    'tax' => 18,
+                    'tax_amount' => 1800,
+                    'description' => 'Design frame'
+                ]
+            ],
+            'total_tax_amount' => 1800,
+            'common_tax' => 18,
+        ];
+
+        $payment->receiptData = $receiptData;
+
+        $purchaseData = [
+            'purchase_field_1' => 'purchase_value_1',
+            'purchase_field_2' => 'purchase_value_2',
+            'purchase_field_3' => 'purchase_value_3',
+        ];
+
+        $payment->purchaseData = $purchaseData;
+
+        $paymentMethodsOptions = [
+            'online_thailand_banks' => [
+                'split_banks' => true
+            ]
+        ];
+
+        $payment->paymentMethodsOptions = $paymentMethodsOptions;
+
+        $paymentMerchantRisk = [
+            'payment' => [
+                'reorder' => '01',
+                'preorder_purchase' => '01',
+                'preorder_date' => '11-10-2022',
+                'challenge_indicator' => '01',
+                'challenge_window' => '01',
+                'gift_card' => [
+                    'amount' => 12345,
+                    'currency' => 'USD',
+                    'count' => 1
+                ]
+            ]
+        ];
+        $payment->paymentMerchantRisk = $paymentMerchantRisk;
+
+        $additionalInfo = [
+            'integration_metadata' => [
+                'originators' => [
+                    'moduleName' => 'test-module',
+                    'moduleVersion' => '1.0.0',
+                    'name' => 'TEST_STORE',
+                    'session_reference' => '018b163d-0b83-7ba0-b837-da575d0ff824'
+                ]
+            ]
+        ];
+
+        $payment->additionalInfo = $additionalInfo;
+
+        $payment->additionalParams = ['custom_field' => 'custom_value'];
         $payment->bestBefore = new DateTimeImmutable('2024-01-01T12:00:00+00:00');
 
         $payment->customer = new CustomerParams(
@@ -127,9 +200,15 @@ class PaymentParamsSerializerTest extends TestCase
             'test-merchant-data'
         );
 
-        $payment->additionalParams = [
-            'custom_field' => 'custom_value',
-        ];
+        $payment->avs = new AvsParams(
+            'WS13 6LG',
+            '4 Breadmarket Street'
+        );
+
+        $payment->identifyDoc = new IdentifyDocParams(
+            'GB',
+            '6543234567'
+        );
 
         $result = $this->serializer->serialize($payment);
 
@@ -141,20 +220,33 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame('sale', $result['operation_type']);
         $this->assertSame('css-modal-wrap', $result['css_modal_wrap']);
         $this->assertSame('card', $result['force_payment_method']);
+        $this->assertSame('openbanking', $result['force_payment_group']);
         $this->assertSame('EN', $result['language_code']);
         $this->assertSame('purchase', $result['mode']);
         $this->assertSame('target-element', $result['target_element']);
         $this->assertSame('payment-extra-param', $result['payment_extra_param']);
         $this->assertSame('test payment', $result['payment_description']);
         $this->assertSame('US', $result['region_code']);
+        $this->assertSame('an9876170i', $result['debt_account']);
+        $this->assertSame('John Doe', $result['card_holder']);
+        $this->assertSame('Lm3V9lmykig2d51Z/2Yrnue9+o5GTkVvY/sRDLKAnSS+AagnGCJ1nsPg==', $result['uuid']);
+        $this->assertSame('card, cup-union', $result['hide']);
+        $this->assertSame(2, $result['moto_type']);
+        $this->assertSame(6123, $result['style_id']);
         $this->assertSame(1, $result['close_on_missclick']);
         $this->assertSame(0, $result['force_acs_new_window']);
+        $this->assertSame(1, $result['allow_partial_approval']);
         $this->assertSame(1, $result['redirect']);
         $this->assertSame(0, $result['redirect_on_mobile']);
         $this->assertSame(
             base64_encode('{"room":"101","nights":3}'),
             $result['booking_info'],
         );
+        $this->assertSame(base64_encode(json_encode($receiptData)), $result['receipt_data']);
+        $this->assertSame(base64_encode(json_encode($purchaseData)), $result['purchase_data']);
+        $this->assertSame(json_encode($paymentMethodsOptions), $result['payment_methods_options']);
+        $this->assertSame(base64_encode(json_encode($paymentMerchantRisk)), $result['payment_merchant_risk']);
+        $this->assertSame(json_encode($additionalInfo), $result['additional_info']);
         $this->assertSame('2024-01-01T12:00:00+00:00', $result['best_before']);
         $this->assertArrayNotHasKey('additional_params', $result);
         $this->assertSame('custom_value', $result['custom_field']);
@@ -229,6 +321,14 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame('blank_page', $result['merchant_success_redirect_mode']);
         $this->assertSame('https://success-url.example.com', $result['merchant_success_url']);
         $this->assertSame('test-merchant-data', $result['merchant_data']);
+
+        // Avs
+        $this->assertSame('WS13 6LG', $result['avs_post_code']);
+        $this->assertSame('4 Breadmarket Street', $result['avs_street_address']);
+
+        // Identify Doc
+        $this->assertSame('GB', $result['identify_doc_issue_country']);
+        $this->assertSame('6543234567', $result['identify_doc_number']);
     }
 
     public function testSerializeEncodesRecurringDtoAsJsonObjectWhenSet(): void

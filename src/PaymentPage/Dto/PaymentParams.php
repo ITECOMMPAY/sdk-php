@@ -43,15 +43,29 @@ final class PaymentParams
     public ?string $operationType = null;
     public ?string $cssModalWrap = null;
     public ?string $forcePaymentMethod = null;
+    public ?string $forcePaymentGroup = null;
     public ?string $languageCode = null;
     public ?string $mode = null;
     public ?string $targetElement = null;
     public ?string $paymentExtraParam = null;
     public ?string $paymentDescription = null;
     public ?string $regionCode = null;
+    public ?string $debtAccount = null;
+    public ?string $cardHolder = null;
+    public ?string $uuid = null;
+    public ?string $hide = null;
+    public ?int $motoType = null;
+    public ?int $styleId = null;
     public ?bool $closeOnMissclick = null;
     public ?bool $forceAcsNewWindow = null;
+    public ?bool $allowPartialApproval = null;
     public ?array $bookingInfo = null;
+    public ?array $receiptData = null;
+    public ?array $purchaseData = null;
+    public ?array $paymentMethodsOptions = null;
+    public ?array $paymentMerchantRisk = null;
+    public ?array $additionalInfo = null;
+    public ?array $additionalParams = null;
     public ?DateTimeImmutable $bestBefore = null;
     public ?RecurringParams $recurring = null;
     public ?CustomerParams $customer = null;
@@ -60,7 +74,8 @@ final class PaymentParams
     public ?RecipientParams $recipient = null;
     public ?SenderParams $sender = null;
     public ?MerchantParams $merchant = null;
-    public ?array $additionalParams = [];
+    public ?AvsParams $avs = null;
+    public ?IdentifyDocParams $identifyDoc = null;
 
     public function __construct(
         int $projectId,
@@ -70,15 +85,29 @@ final class PaymentParams
         ?string $operationType = null,
         ?string $cssModalWrap = null,
         ?string $forcePaymentMethod = null,
+        ?string $forcePaymentGroup = null,
         ?string $languageCode = null,
         ?string $mode = null,
         ?string $targetElement = null,
         ?string $paymentExtraParam = null,
         ?string $paymentDescription = null,
         ?string $regionCode = null,
+        ?string $debtAccount = null,
+        ?string $cardHolder = null,
+        ?string $uuid = null,
+        ?string $hide = null,
+        ?int $motoType = null,
+        ?int $styleId = null,
         ?bool $closeOnMissclick = null,
         ?bool $forceAcsNewWindow = null,
+        ?bool $allowPartialApproval = null,
         ?array $bookingInfo = null,
+        ?array $receiptData = null,
+        ?array $purchaseData = null,
+        ?array $paymentMethodsOptions = null,
+        ?array $paymentMerchantRisk = null,
+        ?array $additionalInfo = null,
+        ?array $additionalParams = null,
         ?DateTimeImmutable $bestBefore = null,
         ?RecurringParams $recurring = null,
         ?CustomerParams $customer = null,
@@ -87,7 +116,8 @@ final class PaymentParams
         ?RecipientParams $recipient = null,
         ?SenderParams $sender = null,
         ?MerchantParams $merchant = null,
-        ?array $additionalParams = null
+        ?AvsParams $avs = null,
+        ?IdentifyDocParams $identifyDoc = null
     ) {
         $this->projectId = $projectId;
         $this->paymentId = $paymentId;
@@ -96,15 +126,29 @@ final class PaymentParams
         $this->operationType = $operationType;
         $this->cssModalWrap = $cssModalWrap;
         $this->forcePaymentMethod = $forcePaymentMethod;
+        $this->forcePaymentGroup = $forcePaymentGroup;
         $this->languageCode = $languageCode;
         $this->mode = $mode;
         $this->targetElement = $targetElement;
         $this->paymentExtraParam = $paymentExtraParam;
         $this->paymentDescription = $paymentDescription;
         $this->regionCode = $regionCode;
+        $this->debtAccount = $debtAccount;
+        $this->cardHolder = $cardHolder;
+        $this->uuid = $uuid;
+        $this->hide = $hide;
+        $this->motoType = $motoType;
+        $this->styleId = $styleId;
         $this->closeOnMissclick = $closeOnMissclick;
         $this->forceAcsNewWindow = $forceAcsNewWindow;
+        $this->allowPartialApproval = $allowPartialApproval;
         $this->bookingInfo = $bookingInfo;
+        $this->receiptData = $receiptData;
+        $this->purchaseData = $purchaseData;
+        $this->paymentMethodsOptions = $paymentMethodsOptions;
+        $this->paymentMerchantRisk = $paymentMerchantRisk;
+        $this->additionalInfo = $additionalInfo;
+        $this->additionalParams = $additionalParams;
         $this->bestBefore = $bestBefore;
         $this->recurring = $recurring;
         $this->customer = $customer;
@@ -113,6 +157,7 @@ final class PaymentParams
         $this->recipient = $recipient;
         $this->sender = $sender;
         $this->merchant = $merchant;
-        $this->additionalParams = $additionalParams;
+        $this->avs = $avs;
+        $this->identifyDoc = $identifyDoc;
     }
 }

@@ -38,6 +38,26 @@ final class PaymentParamsSerializer extends AbstractSerializer
             $data['booking_info'] = $this->convertArrayToBase64Json($params->bookingInfo);
         }
 
+        if ($params->receiptData !== null) {
+            $data['receipt_data'] = $this->convertArrayToBase64Json($params->receiptData);
+        }
+
+        if ($params->purchaseData !== null) {
+            $data['purchase_data'] = $this->convertArrayToBase64Json($params->purchaseData);
+        }
+
+        if ($params->paymentMethodsOptions !== null) {
+            $data['payment_methods_options'] = $this->convertArrayToJson($params->paymentMethodsOptions);
+        }
+
+        if ($params->paymentMerchantRisk !== null) {
+            $data['payment_merchant_risk'] = $this->convertArrayToBase64Json($params->paymentMerchantRisk);
+        }
+
+        if ($params->additionalInfo !== null) {
+            $data['additional_info'] = $this->convertArrayToJson($params->additionalInfo);
+        }
+
         if ($params->recurring !== null) {
             $data['recurring'] = $this->convertArrayToJson(
                 $this->convertDtoToArray($params->recurring),
@@ -77,6 +97,20 @@ final class PaymentParamsSerializer extends AbstractSerializer
             $data += $this->withPrefix(
                 'merchant_',
                 $this->convertDtoToArray($params->merchant)
+            );
+        }
+
+        if ($params->avs !== null) {
+            $data += $this->withPrefix(
+                'avs_',
+                $this->convertDtoToArray($params->avs)
+            );
+        }
+
+        if ($params->identifyDoc !== null) {
+            $data += $this->withPrefix(
+                'identify_doc_',
+                $this->convertDtoToArray($params->identifyDoc)
             );
         }
 

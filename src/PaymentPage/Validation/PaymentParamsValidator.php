@@ -37,6 +37,10 @@ final class PaymentParamsValidator extends AbstractValidator
             'mode' => new Choice(PaymentParams::MODES),
             'languageCode' => new Regex('/^([a-z]{2}|zh-hant)$/i', '%s must be a 2-letter ISO language code'),
             'regionCode' => new CountryCode(),
+            'debtAccount' => new Regex('/^[A-Za-z0-9]{1,10}$/', '%s must be alphanumeric and up to 10 characters long'),
+            'cardHolder' => new MaxLength(255),
+            'uuid' => new MaxLength(64),
+            'motoType' => new Choice([1, 2]),
             'paymentDescription' => new MaxLength(255),
             'recurring' => new Nested(new RecurringParamsValidator()),
             'customer' => new Nested(new CustomerParamsValidator()),
@@ -45,6 +49,7 @@ final class PaymentParamsValidator extends AbstractValidator
             'recipient' => new Nested(new RecipientParamsValidator()),
             'sender' => new Nested(new SenderParamsValidator()),
             'merchant' => new Nested(new MerchantParamsValidator()),
+            'identifyDoc' => new Nested(new IdentifyDocParamsValidator()),
         ];
     }
 }
