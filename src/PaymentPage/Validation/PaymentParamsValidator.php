@@ -44,6 +44,7 @@ final class PaymentParamsValidator extends AbstractValidator
             'redirect' => new Nested(new RedirectParamsValidator()),
             'recipient' => new Nested(new RecipientParamsValidator()),
             'sender' => new Nested(new SenderParamsValidator()),
+            'merchant' => new Nested(new MerchantParamsValidator()),
         ];
     }
 }

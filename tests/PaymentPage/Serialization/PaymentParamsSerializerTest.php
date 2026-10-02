@@ -9,6 +9,7 @@ namespace Tests\PaymentPage\Serialization;
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\Dto\BillingParams;
 use Ecommpay\PaymentPage\Dto\CustomerParams;
+use Ecommpay\PaymentPage\Dto\MerchantParams;
 use Ecommpay\PaymentPage\Dto\RecipientParams;
 use Ecommpay\PaymentPage\Dto\RedirectParams;
 use Ecommpay\PaymentPage\Dto\SenderParams;
@@ -40,8 +41,6 @@ class PaymentParamsSerializerTest extends TestCase
         $payment->cssModalWrap = 'css-modal-wrap';
         $payment->forcePaymentMethod = 'card';
         $payment->languageCode = 'EN';
-        $payment->merchantFailUrl = 'https://merchant-fail-url';
-        $payment->merchantSuccessUrl = 'https://merchant-success-url';
         $payment->mode = PaymentParams::MODE_PURCHASE;
         $payment->targetElement = 'target-element';
         $payment->paymentExtraParam = 'payment-extra-param';
@@ -111,6 +110,22 @@ class PaymentParamsSerializerTest extends TestCase
             '50142'
         );
 
+        $payment->merchant = new MerchantParams(
+            'https://callback-url.example.com',
+            'test-merchant-descriptor',
+            'merchant.example.com',
+            0,
+            'iframe',
+            'https://fail-url.example.com',
+            1,
+            'parent_page',
+            'https://return-url.example.com',
+            2,
+            'blank_page',
+            'https://success-url.example.com',
+            'test-merchant-data'
+        );
+
         $payment->additionalParams = [
             'custom_field' => 'custom_value',
         ];
@@ -126,8 +141,6 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame('css-modal-wrap', $result['css_modal_wrap']);
         $this->assertSame('card', $result['force_payment_method']);
         $this->assertSame('EN', $result['language_code']);
-        $this->assertSame('https://merchant-fail-url', $result['merchant_fail_url']);
-        $this->assertSame('https://merchant-success-url', $result['merchant_success_url']);
         $this->assertSame('purchase', $result['mode']);
         $this->assertSame('target-element', $result['target_element']);
         $this->assertSame('payment-extra-param', $result['payment_extra_param']);
@@ -199,6 +212,21 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame('52', $result['sender_state']);
         $this->assertSame('WID16061313', $result['sender_wallet_id']);
         $this->assertSame('50142', $result['sender_zip']);
+
+        // Merchant
+        $this->assertSame('https://callback-url.example.com', $result['merchant_callback_url']);
+        $this->assertSame('test-merchant-descriptor', $result['merchant_descriptor']);
+        $this->assertSame('merchant.example.com', $result['merchant_domain']);
+        $this->assertSame(0, $result['merchant_fail_enabled']);
+        $this->assertSame('iframe', $result['merchant_fail_redirect_mode']);
+        $this->assertSame('https://fail-url.example.com', $result['merchant_fail_url']);
+        $this->assertSame(1, $result['merchant_return_enabled']);
+        $this->assertSame('parent_page', $result['merchant_return_redirect_mode']);
+        $this->assertSame('https://return-url.example.com', $result['merchant_return_url']);
+        $this->assertSame(2, $result['merchant_success_enabled']);
+        $this->assertSame('blank_page', $result['merchant_success_redirect_mode']);
+        $this->assertSame('https://success-url.example.com', $result['merchant_success_url']);
+        $this->assertSame('test-merchant-data', $result['merchant_data']);
     }
 
     public function testSerializeEncodesRecurringDtoAsJsonObjectWhenSet(): void

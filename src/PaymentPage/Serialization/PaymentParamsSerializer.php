@@ -8,6 +8,9 @@ use Ecommpay\Exception\SerializationException;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
 use Ecommpay\Version;
 
+/**
+ * This class converts the DTO into an array of parameters, which is then used to construct the payment page link.
+ */
 final class PaymentParamsSerializer extends AbstractSerializer
 {
     private const INTERFACE_TYPE = 23;
@@ -67,6 +70,13 @@ final class PaymentParamsSerializer extends AbstractSerializer
             $data += $this->withPrefix(
                 'sender_',
                 $this->convertDtoToArray($params->sender)
+            );
+        }
+
+        if ($params->merchant !== null) {
+            $data += $this->withPrefix(
+                'merchant_',
+                $this->convertDtoToArray($params->merchant)
             );
         }
 

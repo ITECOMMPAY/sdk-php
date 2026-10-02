@@ -7,6 +7,13 @@ namespace Ecommpay\PaymentPage\Dto;
 use DateTimeImmutable;
 use Ecommpay\Money;
 
+/**
+ * This class represents the root DTO for the parameters used to generate a payment page link.
+ * It includes both standard scalar parameters and nested objects.
+ *
+ * The full list of parameters is available at the following link:
+ * https://developers.ecommpay.com/en/en_PP_Parameters.html
+ */
 final class PaymentParams
 {
     public const OPERATION_TYPE_SALE = 'sale';
@@ -37,8 +44,6 @@ final class PaymentParams
     public ?string $cssModalWrap = null;
     public ?string $forcePaymentMethod = null;
     public ?string $languageCode = null;
-    public ?string $merchantFailUrl = null;
-    public ?string $merchantSuccessUrl = null;
     public ?string $mode = null;
     public ?string $targetElement = null;
     public ?string $paymentExtraParam = null;
@@ -54,6 +59,7 @@ final class PaymentParams
     public ?RedirectParams $redirect = null;
     public ?RecipientParams $recipient = null;
     public ?SenderParams $sender = null;
+    public ?MerchantParams $merchant = null;
     public ?array $additionalParams = [];
 
     public function __construct(
@@ -65,8 +71,6 @@ final class PaymentParams
         ?string $cssModalWrap = null,
         ?string $forcePaymentMethod = null,
         ?string $languageCode = null,
-        ?string $merchantFailUrl = null,
-        ?string $merchantSuccessUrl = null,
         ?string $mode = null,
         ?string $targetElement = null,
         ?string $paymentExtraParam = null,
@@ -82,6 +86,7 @@ final class PaymentParams
         ?RedirectParams $redirect = null,
         ?RecipientParams $recipient = null,
         ?SenderParams $sender = null,
+        ?MerchantParams $merchant = null,
         ?array $additionalParams = null
     ) {
         $this->projectId = $projectId;
@@ -92,8 +97,6 @@ final class PaymentParams
         $this->cssModalWrap = $cssModalWrap;
         $this->forcePaymentMethod = $forcePaymentMethod;
         $this->languageCode = $languageCode;
-        $this->merchantFailUrl = $merchantFailUrl;
-        $this->merchantSuccessUrl = $merchantSuccessUrl;
         $this->mode = $mode;
         $this->targetElement = $targetElement;
         $this->paymentExtraParam = $paymentExtraParam;
@@ -109,6 +112,7 @@ final class PaymentParams
         $this->redirect = $redirect;
         $this->recipient = $recipient;
         $this->sender = $sender;
+        $this->merchant = $merchant;
         $this->additionalParams = $additionalParams;
     }
 }
