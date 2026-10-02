@@ -63,6 +63,13 @@ final class PaymentParamsSerializer extends AbstractSerializer
             );
         }
 
+        if ($params->sender !== null) {
+            $data += $this->withPrefix(
+                'sender_',
+                $this->convertDtoToArray($params->sender)
+            );
+        }
+
         $additionalParams = $data['additional_params'] ?? [];
         unset($data['additional_params']);
 

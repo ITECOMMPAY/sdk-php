@@ -11,6 +11,7 @@ use Ecommpay\PaymentPage\Dto\BillingParams;
 use Ecommpay\PaymentPage\Dto\CustomerParams;
 use Ecommpay\PaymentPage\Dto\RecipientParams;
 use Ecommpay\PaymentPage\Dto\RedirectParams;
+use Ecommpay\PaymentPage\Dto\SenderParams;
 use Ecommpay\PaymentPage\Serialization\PaymentParamsSerializer;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
 use Ecommpay\PaymentPage\Dto\RecurringParams;
@@ -98,6 +99,18 @@ class PaymentParamsSerializerTest extends TestCase
             'Fran Petrarca'
         );
 
+        $params->sender = new SenderParams(
+            'Via Certaldo 18',
+            'Florence',
+            'IT',
+            'test-descriptor',
+            'Gio',
+            'Boccaccio',
+            '52',
+            'WID16061313',
+            '50142'
+        );
+
         $params->additionalParams = [
             'custom_field' => 'custom_value',
         ];
@@ -175,6 +188,17 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame('ON', $result['recipient_state_code']);
         $this->assertSame('WID20071304', $result['recipient_wallet_id']);
         $this->assertSame('Fran Petrarca', $result['recipient_wallet_owner']);
+
+        // Sender
+        $this->assertSame('Via Certaldo 18', $result['sender_address']);
+        $this->assertSame('Florence', $result['sender_city']);
+        $this->assertSame('IT', $result['sender_country']);
+        $this->assertSame('test-descriptor', $result['sender_descriptor']);
+        $this->assertSame('Gio', $result['sender_first_name']);
+        $this->assertSame('Boccaccio', $result['sender_last_name']);
+        $this->assertSame('52', $result['sender_state']);
+        $this->assertSame('WID16061313', $result['sender_wallet_id']);
+        $this->assertSame('50142', $result['sender_zip']);
     }
 
     public function testSerializeOmitsRecurringWhenNull(): void
