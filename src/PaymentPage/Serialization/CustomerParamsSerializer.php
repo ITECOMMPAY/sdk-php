@@ -9,6 +9,12 @@ use Ecommpay\PaymentPage\Dto\CustomerParams;
 
 final class CustomerParamsSerializer extends AbstractSerializer
 {
+    private const CONVERT_TO_BASE64_JSON = [
+        'accountInfo',
+        'mpiResult',
+        'shipping',
+    ];
+
     /**
      * @throws SerializationException
      */
@@ -16,16 +22,10 @@ final class CustomerParamsSerializer extends AbstractSerializer
     {
         $data = $this->convertDtoToArray($customer);
 
-        if ($customer->accountInfo !== null) {
-            $data['account_info'] = $this->convertArrayToBase64Json($customer->accountInfo);
-        }
-
-        if ($customer->mpiResult !== null) {
-            $data['mpi_result'] = $this->convertArrayToBase64Json($customer->mpiResult);
-        }
-
-        if ($customer->shipping !== null) {
-            $data['shipping'] = $this->convertArrayToBase64Json($customer->shipping);
+        foreach (self::CONVERT_TO_BASE64_JSON as $field) {
+            if ($customer->$field !== null) {
+                $data[$this->toSnakeCase($field)] = $this->convertArrayToBase64Json($customer->$field);
+            }
         }
 
         return $this->withPrefix('customer_', $data);

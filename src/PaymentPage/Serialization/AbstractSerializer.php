@@ -61,7 +61,7 @@ abstract class AbstractSerializer
     /**
      * @throws SerializationException
      */
-    private function toSnakeCase(string $key): string
+    protected function toSnakeCase(string $key): string
     {
         $snakeCaseKey = preg_replace('/(?<!^)[A-Z]/', '_$0', $key);
         if ($snakeCaseKey === null) {

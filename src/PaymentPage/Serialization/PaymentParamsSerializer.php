@@ -15,103 +15,79 @@ final class PaymentParamsSerializer extends AbstractSerializer
 {
     private const INTERFACE_TYPE = 23;
 
+    private const CONVERT_TO_JSON = [
+        'paymentMethodsOptions',
+        'additionalInfo'
+    ];
+
+    private const CONVERT_TO_BASE64_JSON = [
+        'bookingInfo',
+        'receiptData',
+        'purchaseData',
+        'paymentMerchantRisk'
+    ];
+
+    private const CONVERT_NESTED_DTO_WITH_PREFIXES = [
+        'billing' => 'billing_',
+        'recipient' => 'recipient_',
+        'sender' => 'sender_',
+        'merchant' => 'merchant_',
+        'avs' => 'avs_',
+        'identifyDoc' => 'identify_doc_',
+    ];
+
     /**
      * @throws SerializationException
      */
-    public function serialize(PaymentParams $params): array
+    public function serialize(PaymentParams $payment): array
     {
-        $data = $this->convertDtoToArray($params);
+        $data = $this->convertDtoToArray($payment);
 
         $data['interface_type'] = $this->convertArrayToJson(['id' => self::INTERFACE_TYPE]);
         $data['_sdk_version'] = Version::current();
 
-        if ($params->money !== null) {
-            $data['payment_amount'] = $params->money->getMinorAmount();
-            $data['payment_currency'] = $params->money->getCurrency();
+        if ($payment->money !== null) {
+            $data['payment_amount'] = $payment->money->getMinorAmount();
+            $data['payment_currency'] = $payment->money->getCurrency();
         }
 
-        if ($params->bestBefore !== null) {
-            $data['best_before'] = $params->bestBefore->format('c');
+        if ($payment->bestBefore !== null) {
+            $data['best_before'] = $payment->bestBefore->format('c');
         }
 
-        if ($params->bookingInfo !== null) {
-            $data['booking_info'] = $this->convertArrayToBase64Json($params->bookingInfo);
-        }
-
-        if ($params->receiptData !== null) {
-            $data['receipt_data'] = $this->convertArrayToBase64Json($params->receiptData);
-        }
-
-        if ($params->purchaseData !== null) {
-            $data['purchase_data'] = $this->convertArrayToBase64Json($params->purchaseData);
-        }
-
-        if ($params->paymentMethodsOptions !== null) {
-            $data['payment_methods_options'] = $this->convertArrayToJson($params->paymentMethodsOptions);
-        }
-
-        if ($params->paymentMerchantRisk !== null) {
-            $data['payment_merchant_risk'] = $this->convertArrayToBase64Json($params->paymentMerchantRisk);
-        }
-
-        if ($params->additionalInfo !== null) {
-            $data['additional_info'] = $this->convertArrayToJson($params->additionalInfo);
-        }
-
-        if ($params->recurring !== null) {
+        if ($payment->recurring !== null) {
             $data['recurring'] = $this->convertArrayToJson(
-                $this->convertDtoToArray($params->recurring),
+                $this->convertDtoToArray($payment->recurring),
             );
         }
 
-        if ($params->customer !== null) {
-            $data += (new CustomerParamsSerializer())->serialize($params->customer);
+        foreach (self::CONVERT_TO_JSON as $field) {
+            if ($payment->$field !== null) {
+                $data[$this->toSnakeCase($field)] = $this->convertArrayToJson($payment->$field);
+            }
         }
 
-        if ($params->billing !== null) {
-            $data += $this->withPrefix(
-                'billing_',
-                $this->convertDtoToArray($params->billing)
-            );
+        foreach (self::CONVERT_TO_BASE64_JSON as $field) {
+            if ($payment->$field !== null) {
+                $data[$this->toSnakeCase($field)] = $this->convertArrayToBase64Json($payment->$field);
+            }
         }
 
-        if ($params->redirect !== null) {
-            $data += $this->convertDtoToArray($params->redirect);
+        foreach (self::CONVERT_NESTED_DTO_WITH_PREFIXES as $field => $prefix) {
+            if ($payment->$field !== null) {
+                $data += $this->withPrefix(
+                    $prefix,
+                    $this->convertDtoToArray($payment->$field)
+                );
+            }
         }
 
-        if ($params->recipient !== null) {
-            $data += $this->withPrefix(
-                'recipient_',
-                $this->convertDtoToArray($params->recipient)
-            );
+        if ($payment->customer !== null) {
+            $data += (new CustomerParamsSerializer())->serialize($payment->customer);
         }
 
-        if ($params->sender !== null) {
-            $data += $this->withPrefix(
-                'sender_',
-                $this->convertDtoToArray($params->sender)
-            );
-        }
-
-        if ($params->merchant !== null) {
-            $data += $this->withPrefix(
-                'merchant_',
-                $this->convertDtoToArray($params->merchant)
-            );
-        }
-
-        if ($params->avs !== null) {
-            $data += $this->withPrefix(
-                'avs_',
-                $this->convertDtoToArray($params->avs)
-            );
-        }
-
-        if ($params->identifyDoc !== null) {
-            $data += $this->withPrefix(
-                'identify_doc_',
-                $this->convertDtoToArray($params->identifyDoc)
-            );
+        if ($payment->redirect !== null) {
+            $data += $this->convertDtoToArray($payment->redirect);
         }
 
         $additionalParams = $data['additional_params'] ?? [];
