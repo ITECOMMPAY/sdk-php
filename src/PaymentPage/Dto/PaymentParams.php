@@ -65,6 +65,7 @@ final class PaymentParams
     public ?array $paymentMethodsOptions = null;
     public ?array $paymentMerchantRisk = null;
     public ?array $additionalInfo = null;
+    public ?array $interfaceType = null;
     public ?array $additionalParams = null;
     public ?DateTimeImmutable $bestBefore = null;
     public ?RecurringParams $recurring = null;
@@ -107,6 +108,7 @@ final class PaymentParams
         ?array $paymentMethodsOptions = null,
         ?array $paymentMerchantRisk = null,
         ?array $additionalInfo = null,
+        ?array $interfaceType = null,
         ?array $additionalParams = null,
         ?DateTimeImmutable $bestBefore = null,
         ?RecurringParams $recurring = null,
@@ -148,6 +150,7 @@ final class PaymentParams
         $this->paymentMethodsOptions = $paymentMethodsOptions;
         $this->paymentMerchantRisk = $paymentMerchantRisk;
         $this->additionalInfo = $additionalInfo;
+        $this->interfaceType = $interfaceType;
         $this->additionalParams = $additionalParams;
         $this->bestBefore = $bestBefore;
         $this->recurring = $recurring;

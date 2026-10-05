@@ -13,7 +13,7 @@ use Ecommpay\Version;
  */
 final class PaymentParamsSerializer extends AbstractSerializer
 {
-    private const INTERFACE_TYPE = 23;
+    private const DEFAULT_INTERFACE_TYPE = 23;
 
     private const CONVERT_TO_JSON = [
         'paymentMethodsOptions',
@@ -43,7 +43,11 @@ final class PaymentParamsSerializer extends AbstractSerializer
     {
         $data = $this->convertDtoToArray($payment);
 
-        $data['interface_type'] = $this->convertArrayToJson(['id' => self::INTERFACE_TYPE]);
+        if (!isset($data['interface_type']['id'])) {
+            $data['interface_type']['id'] = self::DEFAULT_INTERFACE_TYPE;
+        }
+
+        $data['interface_type'] = $this->convertArrayToJson($data['interface_type']);
         $data['_sdk_version'] = Version::current();
 
         if ($payment->money !== null) {

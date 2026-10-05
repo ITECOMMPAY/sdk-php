@@ -356,4 +356,26 @@ class PaymentParamsSerializerTest extends TestCase
             $result['recurring'],
         );
     }
+
+    public function testSerializeWithCustomInterfaceType(): void
+    {
+        $payment = new PaymentParams(
+            123,
+            'test-payment-123',
+            Money::fromMajor(10, 'USD')
+        );
+
+        $payment->interfaceType = [
+            'id' => 777,
+            'other-field' => 'other-value'
+        ];
+
+        $result = $this->serializer->serialize($payment);
+
+        $this->assertSame(123, $result['project_id']);
+        $this->assertSame('USD', $result['payment_currency']);
+        $this->assertSame(1000, $result['payment_amount']);
+        $this->assertSame('test-payment-123', $result['payment_id']);
+        $this->assertSame('{"id":777,"other-field":"other-value"}', $result['interface_type']);
+    }
 }
