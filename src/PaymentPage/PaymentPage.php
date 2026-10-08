@@ -24,7 +24,7 @@ final class PaymentPage
         array $signatureIgnoredParams = []
     ) {
         $this->signer = new Signer($secretKey, $signatureIgnoredParams);
-        $this->baseUrl = $baseUrl ?? self::DEFAULT_BASE_URL;
+        $this->baseUrl = rtrim($baseUrl ?? self::DEFAULT_BASE_URL, '/');
     }
 
     /**
@@ -38,6 +38,6 @@ final class PaymentPage
         $data = (new PaymentParamsSerializer())->serialize($params);
         $data['signature'] = $this->signer->sign($data);
 
-        return rtrim($this->baseUrl, '/') . '/payment?' . http_build_query($data);
+        return $this->baseUrl . '/payment?' . http_build_query($data);
     }
 }
