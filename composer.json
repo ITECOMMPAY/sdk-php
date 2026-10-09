@@ -13,7 +13,14 @@
     "php": ">=7.4",
     "ext-json": "*",
     "ext-mbstring": "*",
-    "composer-runtime-api": "^2.0"
+    "composer-runtime-api": "^2.0",
+    "psr/http-client": "^1.0",
+    "psr/http-factory": "^1.1",
+    "psr/http-message": "^2.0",
+    "php-http/discovery": "^1.20"
+  },
+  "suggest": {
+    "guzzlehttp/guzzle": "Allows using the Guzzle HTTP client, if you don't already have a PSR-18 client installed"
   },
   "autoload": {
     "psr-4": {
@@ -28,7 +35,8 @@
   "require-dev": {
     "phpunit/phpunit": "^9.6",
     "friendsofphp/php-cs-fixer": "^3.95",
-    "vimeo/psalm": "^6.18"
+    "vimeo/psalm": "^6.18",
+    "guzzlehttp/guzzle": "^8.2"
   },
   "scripts": {
     "test": "phpunit",
@@ -40,5 +48,10 @@
       "@psalm",
       "@test"
     ]
+  },
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
   }
 }
