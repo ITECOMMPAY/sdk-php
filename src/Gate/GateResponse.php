@@ -6,6 +6,8 @@ namespace Ecommpay\Gate;
 
 final class GateResponse
 {
+    use HasDotAccess;
+
     private array $data;
 
     public function __construct(array $data)
