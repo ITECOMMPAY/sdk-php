@@ -34,9 +34,9 @@ final class GateApiClient
         string $secretKey,
         ?string $baseUrl = null,
         array $signatureIgnoredParams = [],
-        ClientInterface $httpClient = null,
-        RequestFactoryInterface $requestFactory = null,
-        StreamFactoryInterface $streamFactory = null
+        ?ClientInterface $httpClient = null,
+        ?RequestFactoryInterface $requestFactory = null,
+        ?StreamFactoryInterface $streamFactory = null
     ) {
         $this->signer = new Signer($secretKey, $signatureIgnoredParams);
         $this->baseUrl = rtrim($baseUrl ?? self::DEFAULT_BASE_URL, '/');
