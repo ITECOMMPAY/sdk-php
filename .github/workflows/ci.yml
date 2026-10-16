@@ -71,13 +71,17 @@ jobs:
           key: php-${{ matrix.php }}-composer-${{ matrix.dependencies }}-${{ hashFiles('**/composer.json') }}
           restore-keys: php-${{ matrix.php }}-composer-${{ matrix.dependencies }}-
 
+      - name: Adjust Psalm version for PHP 7.4
+        if: matrix.php == '7.4'
+        run: composer require vimeo/psalm:"^5.26" --dev --no-update
+
       - name: Install dependencies (highest)
         if: matrix.dependencies == 'highest'
-        run: composer update --prefer-dist --no-progress --no-interaction --ignore-platform-reqs
+        run: composer update --prefer-dist --no-progress --no-interaction
 
       - name: Install dependencies (lowest)
         if: matrix.dependencies == 'lowest'
-        run: composer update --prefer-dist --prefer-lowest --prefer-stable --no-progress --no-interaction --ignore-platform-reqs
+        run: composer update --prefer-dist --prefer-lowest --prefer-stable --no-progress --no-interaction
 
       - name: Run tests
         run: composer test
