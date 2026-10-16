@@ -73,11 +73,11 @@ jobs:
 
       - name: Install dependencies (highest)
         if: matrix.dependencies == 'highest'
-        run: composer update --prefer-dist --no-progress --no-interaction --ignore-platform-reqs=php
+        run: composer update --prefer-dist --no-progress --no-interaction --ignore-platform-reqs
 
       - name: Install dependencies (lowest)
         if: matrix.dependencies == 'lowest'
-        run: composer update --prefer-dist --prefer-lowest --prefer-stable --no-progress --no-interaction --ignore-platform-reqs=php
+        run: composer update --prefer-dist --prefer-lowest --prefer-stable --no-progress --no-interaction --ignore-platform-reqs
 
       - name: Run tests
         run: composer test
