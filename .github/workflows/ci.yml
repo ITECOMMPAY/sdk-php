@@ -71,6 +71,7 @@ jobs:
           key: php-${{ matrix.php }}-composer-${{ matrix.dependencies }}-${{ hashFiles('**/composer.json') }}
           restore-keys: php-${{ matrix.php }}-composer-${{ matrix.dependencies }}-
 
+      # Downgrading Psalm so that dependencies can be installed on PHP 7.4 (Psalm is not used in "tests" job anyway)
       - name: Adjust Psalm version for PHP 7.4
         if: matrix.php == '7.4'
         run: composer require vimeo/psalm:"^5.26" --dev --no-update
