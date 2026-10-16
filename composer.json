@@ -1,6 +1,7 @@
 {
   "name": "ecommpay/sdk-php",
   "description": "Ecommpay PHP SDK",
+  "homepage": "https://ecommpay.com",
   "type": "library",
   "license": "MIT",
   "authors": [
@@ -8,6 +9,11 @@
       "name": "Alexander Stepanov",
       "role": "Developer"
     }
+  ],
+  "keywords": [
+    "ecommpay",
+    "payments",
+    "sdk"
   ],
   "require": {
     "php": ">=7.4",
