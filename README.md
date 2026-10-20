@@ -84,6 +84,9 @@ use Ecommpay\AmountConverter;
 
 $gate = new GateApiClient('YOUR_SECRET_KEY');
 
+$currency = 'USD';
+$amount = (new AmountConverter())->toMinor(10, $currency);
+
 $data = [
     'general' => [
         'project_id' => 1,
@@ -93,8 +96,8 @@ $data = [
         'ip_address' => '127.0.0.1',
     ],
     'payment' => [
-        'amount' => (new AmountConverter())->toMinor(10, 'USD'),
-        'currency' => 'USD',
+        'amount' => $amount,
+        'currency' => $currency,
     ],
     'card' => [
         'pan' => '4314220000000056',

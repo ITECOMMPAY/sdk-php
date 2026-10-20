@@ -5,4 +5,3 @@
 /.php-cs-fixer.dist.php export-ignore
 /phpunit.xml.dist   export-ignore
 /psalm.xml          export-ignore
-/CHANGELOG.md       export-ignore
