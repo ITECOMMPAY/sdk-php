@@ -45,7 +45,11 @@ use Ecommpay\PaymentPage\Dto\PaymentParams;
 
 $paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
-$params = new PaymentParams(1, 'YOUR_PAYMENT_ID', Money::fromMajor(10, 'USD'));
+$projectId = 1;
+$paymentId = 'YOUR_PAYMENT_ID';
+$money = Money::fromMajor(10, 'USD');   // you can also use fromMinor() to set the amount in minor units
+
+$params = new PaymentParams($projectId, $paymentId, $money);
 
 $paymentUrl = $paymentPage->generatePaymentUrl($params);
 
