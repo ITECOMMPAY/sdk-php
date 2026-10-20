@@ -153,7 +153,7 @@ $handler->runHooks($callbackData);
 
 ### Custom callback handling
 
-You can also handle callbacks in a more flexible way. The classes in the `Gate/Enum` namespace contain useful constants that you can use in your checks.
+You can also handle callbacks in a more flexible way. The classes in the `Ecommpay\Gate\Enum` namespace contain useful constants that you can use in your checks.
 
 ```php
 <?php
