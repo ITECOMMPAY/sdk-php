@@ -47,7 +47,7 @@ $paymentPage = new PaymentPage('YOUR_SECRET_KEY');
 
 $projectId = 1;
 $paymentId = 'YOUR_PAYMENT_ID';
-$money = Money::fromMajor(10, 'USD');   // you can also use fromMinor() to set the amount in minor units
+$money = Money::fromMajor(10, 'USD');   // you can also use fromMinor()
 
 $params = new PaymentParams($projectId, $paymentId, $money);
 
