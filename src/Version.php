@@ -8,25 +8,16 @@ use Composer\InstalledVersions;
 
 final class Version
 {
-    /**
-     * Used as a fallback when the Composer runtime is unavailable.
-     */
-    private const FALLBACK_VERSION = '1.0.0';
-
     private const PACKAGE_NAME = 'ecommpay/sdk-php';
 
-    public static function current(): string
+    public static function current(): ?string
     {
         if (
             class_exists(InstalledVersions::class)
             && InstalledVersions::isInstalled(self::PACKAGE_NAME)
         ) {
-            $version = InstalledVersions::getPrettyVersion(self::PACKAGE_NAME);
-            if ($version !== null) {
-                return $version;
-            }
+            return InstalledVersions::getPrettyVersion(self::PACKAGE_NAME);
         }
-
-        return self::FALLBACK_VERSION;
+        return null;
     }
 }

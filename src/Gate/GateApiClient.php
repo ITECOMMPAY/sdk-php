@@ -111,7 +111,12 @@ final class GateApiClient
     private function addSdkInfo(array $data): array
     {
         $data['terminal']['name'] = self::TERMINAL_NAME;
-        $data['terminal']['sdk_version'] = Version::current();
+
+        $version = Version::current();
+        if ($version !== null) {
+            $data['terminal']['sdk_version'] = $version;
+        }
+
         return $data;
     }
 

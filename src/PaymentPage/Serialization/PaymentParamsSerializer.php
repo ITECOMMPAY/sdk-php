@@ -48,7 +48,11 @@ final class PaymentParamsSerializer extends AbstractSerializer
         }
 
         $data['interface_type'] = $this->convertArrayToJson($data['interface_type']);
-        $data['_sdk_version'] = Version::current();
+
+        $version = Version::current();
+        if ($version !== null) {
+            $data['_sdk_version'] = $version;
+        }
 
         if ($payment->money !== null) {
             $data['payment_amount'] = $payment->money->getMinorAmount();
