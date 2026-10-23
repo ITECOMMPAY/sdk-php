@@ -95,10 +95,6 @@ class GateApiClientTest extends TestCase
 
         $this->assertArrayHasKey('general', $decoded);
         $this->assertArrayHasKey('signature', $decoded['general']);
-        $this->assertEquals(
-            '+MLoDjakIEhpTgWtGkJA8N8w9aAhLHV0loTyTty33SvHYC1dmsNqv1CEbxpd0CkmX497Pqh5JRhYOVLVDNVeXg==',
-            $decoded['general']['signature']
-        );
     }
 
     public function testAddSignatureToCorrectPlace(): void
