@@ -42,7 +42,8 @@
     "phpunit/phpunit": "^9.6",
     "friendsofphp/php-cs-fixer": "^3.95",
     "vimeo/psalm": "^6.18",
-    "guzzlehttp/guzzle": "^8.2"
+    "guzzlehttp/guzzle": "^8.2",
+    "php-http/mock-client": "^1.6"
   },
   "scripts": {
     "test": "phpunit",
