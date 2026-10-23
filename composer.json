@@ -50,6 +50,7 @@
     "cs-check": "php-cs-fixer check --diff --verbose",
     "cs-fix": "php-cs-fixer fix",
     "psalm": "psalm",
+    "release": "bash release.sh",
     "check": [
       "@cs-check",
       "@psalm",

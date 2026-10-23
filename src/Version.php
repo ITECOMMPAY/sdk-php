@@ -9,7 +9,6 @@ use Composer\InstalledVersions;
 final class Version
 {
     /**
-     * Updated automatically by the CI script during the release process.
      * Used as a fallback when the Composer runtime is unavailable.
      */
     private const FALLBACK_VERSION = '1.0.0';
