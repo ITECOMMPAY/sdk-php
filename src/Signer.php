@@ -53,7 +53,7 @@ final class Signer
     }
 
     /**
-     * @param array<string, mixed> $params
+     * @param array<string|int, mixed> $params
      * @param string $prefix
      * @param bool $sort
      * @return array
@@ -63,11 +63,11 @@ final class Signer
         $paramsToSign = [];
 
         foreach ($params as $key => $value) {
-            if ($this->shouldIgnoreParameter($key)) {
+            if (is_string($key) && $this->shouldIgnoreParameter($key)) {
                 continue;
             }
 
-            $paramKey = ($prefix ? $prefix . ':' : '') . str_replace(':', '::', $key);
+            $paramKey = ($prefix ? $prefix . ':' : '') . (is_string($key) ? str_replace(':', '::', $key) : $key);
             if (is_array($value)) {
                 $subArray = $this->prepareParams($value, $paramKey, false);
                 $paramsToSign = array_merge($paramsToSign, $subArray);
