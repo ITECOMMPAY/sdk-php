@@ -166,12 +166,13 @@ class GateApiClientTest extends TestCase
 
         $gate = new GateApiClient(
             'test-secret-key',
-            'https://custom.example.com',
             [],
             $mockClient,
             $factory,
             $factory
         );
+
+        $gate->setBaseUrl('https://custom.example.com');
 
         $gate->send('/v2/payment/card/sale', [
             'general' => [
@@ -271,7 +272,6 @@ class GateApiClientTest extends TestCase
 
         return new GateApiClient(
             'test-secret-key',
-            null,
             [],
             $mockClient,
             $factory,

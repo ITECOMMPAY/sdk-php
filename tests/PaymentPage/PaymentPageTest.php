@@ -80,7 +80,8 @@ class PaymentPageTest extends TestCase
 
     public function testGeneratePaymentUrlUsesCustomBaseUrlWhenProvided(): void
     {
-        $paymentPage = new PaymentPage('test-secret-key', 'https://custom.example.com');
+        $paymentPage = new PaymentPage('test-secret-key');
+        $paymentPage->setBaseUrl('https://custom.example.com');
 
         $url = $paymentPage->generatePaymentUrl($this->createMinimalValidPaymentParams());
 
@@ -89,7 +90,8 @@ class PaymentPageTest extends TestCase
 
     public function testGeneratePaymentUrlStripsTrailingSlashFromCustomBaseUrl(): void
     {
-        $paymentPage = new PaymentPage('test-secret-key', 'https://custom.example.com/');
+        $paymentPage = new PaymentPage('test-secret-key');
+        $paymentPage->setBaseUrl('https://custom.example.com/');
 
         $url = $paymentPage->generatePaymentUrl($this->createMinimalValidPaymentParams());
 

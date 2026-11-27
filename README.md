@@ -215,9 +215,6 @@ $paymentPage = new PaymentPage(
     /* [required] Your project secret key */
     'YOUR_SECRET_KEY',
     
-    /* [optional] Custom Payment Page base URL */
-    'https://mydomain.com',
-    
     /* [optional] *Parameters that should be ignored when generating the signature */
     ['custom_param']
 );
@@ -229,9 +226,6 @@ $paymentPage = new PaymentPage(
 $gate = new GateApiClient(
     /* [required] Your project secret key */
     'YOUR_SECRET_KEY',
-    
-    /* [optional] Custom Gate API base URL */
-    'https://mydomain.com',
     
     /* [optional] *Parameters that should be ignored when generating the signature */
     ['custom_param'],

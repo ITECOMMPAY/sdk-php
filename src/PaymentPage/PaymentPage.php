@@ -13,18 +13,12 @@ use Ecommpay\Signer;
 
 final class PaymentPage
 {
-    private const DEFAULT_BASE_URL = 'https://paymentpage.ecommpay.com';
-
     private Signer $signer;
-    private string $baseUrl;
+    private string $baseUrl = 'https://paymentpage.ecommpay.com';
 
-    public function __construct(
-        string $secretKey,
-        ?string $baseUrl = null,
-        array $signatureIgnoredParams = []
-    ) {
+    public function __construct(string $secretKey, array $signatureIgnoredParams = [])
+    {
         $this->signer = new Signer($secretKey, $signatureIgnoredParams);
-        $this->baseUrl = rtrim($baseUrl ?? self::DEFAULT_BASE_URL, '/');
     }
 
     /**
@@ -39,5 +33,10 @@ final class PaymentPage
         $data['signature'] = $this->signer->sign($data);
 
         return $this->baseUrl . '/payment?' . http_build_query($data);
+    }
+
+    public function setBaseUrl(string $baseUrl): void
+    {
+        $this->baseUrl = rtrim($baseUrl, '/');
     }
 }

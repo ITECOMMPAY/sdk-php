@@ -20,11 +20,10 @@ use Ecommpay\Exception\GateApiException;
 
 final class GateApiClient
 {
-    private const DEFAULT_BASE_URL = 'https://api.ecommpay.com';
     private const TERMINAL_NAME = 'sdk_php';
 
     private Signer $signer;
-    private string $baseUrl;
+    private string $baseUrl = 'https://api.ecommpay.com';
 
     private ClientInterface $httpClient;
     private RequestFactoryInterface $requestFactory;
@@ -32,15 +31,12 @@ final class GateApiClient
 
     public function __construct(
         string $secretKey,
-        ?string $baseUrl = null,
         array $signatureIgnoredParams = [],
         ?ClientInterface $httpClient = null,
         ?RequestFactoryInterface $requestFactory = null,
         ?StreamFactoryInterface $streamFactory = null
     ) {
         $this->signer = new Signer($secretKey, $signatureIgnoredParams);
-        $this->baseUrl = rtrim($baseUrl ?? self::DEFAULT_BASE_URL, '/');
-
         $this->httpClient = $httpClient ?? Psr18ClientDiscovery::find();
         $this->requestFactory = $requestFactory ?? Psr17FactoryDiscovery::findRequestFactory();
         $this->streamFactory = $streamFactory ?? Psr17FactoryDiscovery::findStreamFactory();
@@ -133,5 +129,10 @@ final class GateApiClient
         }
 
         return $data;
+    }
+
+    public function setBaseUrl(string $baseUrl): void
+    {
+        $this->baseUrl = rtrim($baseUrl, '/');
     }
 }
