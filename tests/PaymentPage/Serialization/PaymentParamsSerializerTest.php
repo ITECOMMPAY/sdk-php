@@ -352,7 +352,7 @@ class PaymentParamsSerializerTest extends TestCase
         $result = $this->serializer->serialize($payment);
 
         $this->assertSame(
-            '{"register":1,"type":"R","period":"M","amount":500,"interval":5,"time":"10:30:30","start_date":"31-12-2026","expiry_day":20,"expiry_month":1,"expiry_year":2027,"scheduled_payment_id":"scheduled-payment-id"}',
+            '{"register":true,"type":"R","period":"M","amount":500,"interval":5,"time":"10:30:30","start_date":"31-12-2026","expiry_day":20,"expiry_month":1,"expiry_year":2027,"scheduled_payment_id":"scheduled-payment-id"}',
             $result['recurring'],
         );
     }

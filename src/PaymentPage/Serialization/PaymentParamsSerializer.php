@@ -98,6 +98,8 @@ final class PaymentParamsSerializer extends AbstractSerializer
             $data += $this->convertDtoToArray($payment->redirect);
         }
 
+        $data = $this->boolToInt($data);
+
         $additionalParams = $data['additional_params'] ?? [];
         unset($data['additional_params']);
 

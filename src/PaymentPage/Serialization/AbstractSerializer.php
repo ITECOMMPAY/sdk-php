@@ -26,10 +26,6 @@ abstract class AbstractSerializer
                 continue;
             }
 
-            if (is_bool($value)) {
-                $value = (int)$value;
-            }
-
             $result[$this->toSnakeCase($key)] = $value;
         }
 
@@ -77,5 +73,15 @@ abstract class AbstractSerializer
             $result[$prefix . $key] = $value;
         }
         return $result;
+    }
+
+    protected function boolToInt(array $data): array
+    {
+        foreach ($data as $key => $value) {
+            if (is_bool($value)) {
+                $data[$key] = (int)$value;
+            }
+        }
+        return $data;
     }
 }
