@@ -15,7 +15,7 @@ final class RefundedHook extends AbstractHook
         return
             in_array(
                 $callback->getOperationType(),
-                [OperationType::REVERSAL, OperationType::REFUND_REVERSE],
+                [OperationType::REFUND, OperationType::REVERSAL, OperationType::REFUND_REVERSE],
                 true
             )
             && $callback->getOperationStatus() === OperationStatus::SUCCESS;
