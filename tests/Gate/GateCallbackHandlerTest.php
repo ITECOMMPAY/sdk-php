@@ -27,7 +27,7 @@ class GateCallbackHandlerTest extends TestCase
     {
         $handler = $this->createHandler();
 
-        $callback = $handler->parse(self::RAW_CALLBACK);
+        $callback = $handler->parseAndVerify(self::RAW_CALLBACK);
 
         $this->assertSame(json_decode(self::RAW_CALLBACK, true), $callback->getRawData());
     }
@@ -37,7 +37,7 @@ class GateCallbackHandlerTest extends TestCase
         $handler = $this->createHandler();
         $callbackArray = json_decode(self::RAW_CALLBACK, true);
 
-        $callback = $handler->parse($callbackArray);
+        $callback = $handler->parseAndVerify($callbackArray);
 
         $this->assertSame($callbackArray, $callback->getRawData());
     }
@@ -49,14 +49,14 @@ class GateCallbackHandlerTest extends TestCase
         $this->expectException(SignatureException::class);
         $this->expectExceptionMessage('Invalid signature');
 
-        $handler->parse(self::RAW_CALLBACK);
+        $handler->parseAndVerify(self::RAW_CALLBACK);
 
         $handler = $this->createHandler();
 
         $this->expectException(SignatureException::class);
         $this->expectExceptionMessage('Invalid signature');
 
-        $handler->parse(self::RAW_CALLBACK_INVALID_SIGNATURE);
+        $handler->parseAndVerify(self::RAW_CALLBACK_INVALID_SIGNATURE);
     }
 
     public function testParseRawCallbackMissingSignature(): void
@@ -66,7 +66,7 @@ class GateCallbackHandlerTest extends TestCase
         $this->expectException(SignatureException::class);
         $this->expectExceptionMessage('Signature was not found in the provided parameters, or it is not a string');
 
-        $handler->parse(self::RAW_CALLBACK_MISSING_SIGNATURE);
+        $handler->parseAndVerify(self::RAW_CALLBACK_MISSING_SIGNATURE);
     }
 
     public function testParseRawCallbackInvalidJson(): void
@@ -75,7 +75,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $this->expectException(InvalidArgumentException::class);
 
-        $handler->parse('{"key": "value}');
+        $handler->parseAndVerify('{"key": "value}');
     }
 
     public function testRunHooksRawCallback(): void

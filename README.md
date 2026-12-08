@@ -24,7 +24,7 @@ making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Int
 | Generate a Payment Page URL                   | `PaymentPage::generatePaymentUrl()`                  | [→](#generating-payment-page-url)    |
 | Send a request to the Gate API                | `GateApiClient::send()`                              | [→](#sending-request-to-gate)        |
 | Run your code on a callback event             | `GateCallbackHandler::on*(), runHooks()`             | [→](#handling-callbacks-using-hooks) |
-| Read data from a callback                     | `GateCallbackHandler::parse(), GateCallback::get*()` | [→](#custom-callback-handling)       |
+| Read data from a callback                     | `GateCallbackHandler::parseAndVerify(), GateCallback::get*()` | [→](#custom-callback-handling)       |
 | Sign and verify arbitrary data                | `Signer::sign(), Signer::verify()`                   | [→](#using-components-independently) |
 | Convert amounts between minor and major units | `AmountConverter, Money`                             | [→](#using-components-independently) |
 
@@ -188,7 +188,7 @@ $handler = new GateCallbackHandler('YOUR_SECRET_KEY');
 $callbackData = file_get_contents('php://input');
 
 // Parse a callback and verify signature
-$callback = $handler->parse($callbackData);
+$callback = $handler->parseAndVerify($callbackData);
 
 // Do whatever you need with the callback
 if (
@@ -447,7 +447,7 @@ use Ecommpay\Exception\EcommpayException;
 try {
     $handler->runHooks($rawJson);
     // or
-    $handler->parse($rawJson);
+    $handler->parseAndVerify($rawJson);
 } catch (InvalidArgumentException $e) {
     // Failed to decode callback JSON
 } catch (SignatureException $e) {

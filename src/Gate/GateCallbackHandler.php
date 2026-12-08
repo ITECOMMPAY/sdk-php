@@ -72,7 +72,7 @@ final class GateCallbackHandler
      * @throws InvalidArgumentException
      * @throws SignatureException
      */
-    public function parse($data): GateCallback
+    public function parseAndVerify($data): GateCallback
     {
         if (is_string($data)) {
             try {
@@ -98,7 +98,7 @@ final class GateCallbackHandler
      */
     public function runHooks($data): void
     {
-        $callback = $this->parse($data);
+        $callback = $this->parseAndVerify($data);
 
         foreach ($this->hooks as $hook) {
             if ($hook->isApplicable($callback)) {
