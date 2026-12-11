@@ -191,4 +191,20 @@ class PaymentPageTest extends TestCase
 
         $this->assertSame($queryA['signature'], $queryB['signature']);
     }
+
+    public function testGeneratePaymentUrlWithSemicolonsRemoved(): void
+    {
+        $paymentPage = new PaymentPage('test-secret-key');
+        $params = $this->createMinimalValidPaymentParams();
+        $params->paymentDescription = 'description;';
+        $params->paymentExtraParam = 'extra_;param;';
+
+        $url = $paymentPage->generatePaymentUrl($params);
+
+        $parsedQuery = [];
+        parse_str(parse_url($url, PHP_URL_QUERY), $parsedQuery);
+
+        $this->assertSame('description', $parsedQuery['payment_description']);
+        $this->assertSame('extra_param', $parsedQuery['payment_extra_param']);
+    }
 }

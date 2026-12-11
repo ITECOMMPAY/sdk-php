@@ -266,6 +266,44 @@ class GateApiClientTest extends TestCase
         ];
     }
 
+    public function testSemicolonsRemoved(): void
+    {
+        $mockClient = new MockClient();
+        $mockClient->setDefaultResponse(
+            new Response(200, ['Content-Type' => 'application/json'], '{"status": "success"}')
+        );
+
+        $factory = new HttpFactory();
+
+        $gate = new GateApiClient(
+            'test-secret-key',
+            [],
+            $mockClient,
+            $factory,
+            $factory
+        );
+
+        $gate->send('/v2/payment/card/sale', [
+            'general' => [
+                'project_id' => 1,
+                'payment_id' => 'TEST',
+            ],
+            'payment' => [
+                ';description' => 'Test payment;',
+            ],
+            's;end;er' => [
+                'first_name' => ';A;l;e;x'
+            ]
+        ]);
+
+        $request = $mockClient->getLastRequest();
+        $this->assertNotNull($request);
+
+        $decoded = json_decode((string)$request->getBody(), true);
+        $this->assertSame('Test payment', $decoded['payment']['description'] ?? '');
+        $this->assertSame('Alex', $decoded['sender']['first_name'] ?? '');
+    }
+
     private function createApiClient(MockClient $mockClient): GateApiClient
     {
         $factory = new HttpFactory();

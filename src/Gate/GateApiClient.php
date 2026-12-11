@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Ecommpay\Gate;
 
+use Ecommpay\Sanitizer;
 use Ecommpay\Signer;
 use Ecommpay\Version;
 use Http\Discovery\Psr17FactoryDiscovery;
@@ -50,6 +51,7 @@ final class GateApiClient
     public function send(string $path, array $data): GateResponse
     {
         $data = $this->addSdkInfo($data);
+        $data = Sanitizer::removeSemicolons($data);
         $data = $this->signData($data);
 
         try {

@@ -6,6 +6,7 @@ namespace Ecommpay\PaymentPage\Serialization;
 
 use Ecommpay\Exception\SerializationException;
 use Ecommpay\PaymentPage\Dto\PaymentParams;
+use Ecommpay\Sanitizer;
 use Ecommpay\Version;
 
 /**
@@ -103,6 +104,8 @@ final class PaymentParamsSerializer extends AbstractSerializer
         $additionalParams = $data['additional_params'] ?? [];
         unset($data['additional_params']);
 
-        return array_merge($data, $additionalParams);
+        $data = array_merge($data, $additionalParams);
+
+        return Sanitizer::removeSemicolons($data);
     }
 }
