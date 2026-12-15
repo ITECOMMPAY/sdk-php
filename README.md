@@ -47,11 +47,11 @@ composer require ecommpay/sdk-php
 
 ### HTTP Client
 
-The SDK works with any PSR-18 compatible HTTP client.
+The SDK automatically detects and uses an installed PSR-18 compatible HTTP client.
 
-If no compatible HTTP client is installed, php-http/discovery will automatically install one.
+If none is available, php-http/discovery will install one automatically. Symfony HTTP Client may be selected by default.
 
-By default, Symfony HTTP Client may be selected. If you prefer Guzzle, install it explicitly:
+To use Guzzle instead, install it explicitly:
 
 ```bash
 composer require guzzlehttp/guzzle
