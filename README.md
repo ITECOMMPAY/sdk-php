@@ -39,12 +39,23 @@ making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Int
 
 ## Installation
 
+Install the SDK using Composer:
+
 ```bash
 composer require ecommpay/sdk-php
 ```
 
-If an HTTP client is installed in your project, the SDK will attempt to detect and use it automatically. If no HTTP client is installed, 
-you will need to install one to send requests to Gate. Any PSR-compatible HTTP client will work, such as Guzzle.
+### HTTP Client
+
+The SDK works with any PSR-18 compatible HTTP client.
+
+If no compatible HTTP client is installed, php-http/discovery will automatically install one.
+
+By default, Symfony HTTP Client may be selected. If you prefer Guzzle, install it explicitly:
+
+```bash
+composer require guzzlehttp/guzzle
+```
 
 ## Usage
 
