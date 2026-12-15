@@ -1,5 +1,7 @@
 # Ecommpay PHP SDK
 
+[![codecov](https://codecov.io/gh/ITECOMMPAY/sdk-php/graph/badge.svg?token=PYPPONCVHL)](https://codecov.io/gh/ITECOMMPAY/sdk-php)
+
 A PHP SDK for the Ecommpay payment platform. It supports generating [Payment Page](https://developers.ecommpay.com/en/en_PP_about.html) links, 
 making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Integration_About.html), and [handling callbacks](https://developers.ecommpay.com/en/en_platform_callbacks.html).
 
