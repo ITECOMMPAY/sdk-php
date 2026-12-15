@@ -1,6 +1,11 @@
 # Ecommpay PHP SDK
 
+[![Latest Version](https://img.shields.io/packagist/v/ecommpay/sdk-php)](https://packagist.org/packages/ecommpay/sdk-php)
+[![PHP Version](https://img.shields.io/packagist/php-v/ecommpay/sdk-php)](https://packagist.org/packages/ecommpay/sdk-php)
+[![License](https://img.shields.io/packagist/l/ecommpay/sdk-php)](LICENSE)
+[![Tests](https://github.com/ITECOMMPAY/sdk-php/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ITECOMMPAY/sdk-php/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/ITECOMMPAY/sdk-php/graph/badge.svg?token=PYPPONCVHL)](https://codecov.io/gh/ITECOMMPAY/sdk-php)
+[![Downloads](https://img.shields.io/packagist/dt/ecommpay/sdk-php)](https://packagist.org/packages/ecommpay/sdk-php)
 
 A PHP SDK for the Ecommpay payment platform. It supports generating [Payment Page](https://developers.ecommpay.com/en/en_PP_about.html) links, 
 making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Integration_About.html), and [handling callbacks](https://developers.ecommpay.com/en/en_platform_callbacks.html).
