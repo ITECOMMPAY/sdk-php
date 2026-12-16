@@ -5,7 +5,6 @@
 [![License](https://img.shields.io/packagist/l/ecommpay/sdk-php)](LICENSE)
 [![Tests](https://github.com/ITECOMMPAY/sdk-php/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ITECOMMPAY/sdk-php/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/ITECOMMPAY/sdk-php/graph/badge.svg?token=PYPPONCVHL)](https://codecov.io/gh/ITECOMMPAY/sdk-php)
-[![Downloads](https://img.shields.io/packagist/dt/ecommpay/sdk-php)](https://packagist.org/packages/ecommpay/sdk-php)
 
 A PHP SDK for the Ecommpay payment platform. It supports generating [Payment Page](https://developers.ecommpay.com/en/en_PP_about.html) links, 
 making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Integration_About.html), and [handling callbacks](https://developers.ecommpay.com/en/en_platform_callbacks.html).
@@ -52,11 +51,12 @@ composer require ecommpay/sdk-php
 
 ### HTTP Client
 
-The SDK automatically detects and uses an installed PSR-18 compatible HTTP client.
+The SDK automatically detects and uses an installed PSR-18 compatible HTTP client. 
 
-If none is available, php-http/discovery will install one automatically. Symfony HTTP Client may be selected by default.
+If none is available, an HTTP client will be installed automatically when you install the SDK. 
 
-To use Guzzle instead, install it explicitly:
+By default, Symfony HTTP Client may be installed. 
+If you prefer to use a different HTTP client, such as Guzzle, install it manually beforehand:
 
 ```bash
 composer require guzzlehttp/guzzle
