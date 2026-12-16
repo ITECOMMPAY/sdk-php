@@ -12,6 +12,6 @@ Include the following information in your report:
 - Affected SDK version.
 - Steps to reproduce the issue.
 
-Please do not include real API keys, payment credentials, or customer data in your report.
+Please do not include real secret keys, payment credentials, or customer data in your report.
 
 Thank you for helping us keep our SDK secure.
