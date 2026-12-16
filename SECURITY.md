@@ -2,9 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it privately:
-
-**Email**: [support@ecommpay.com](mailto:support@ecommpay.com)
+If you discover a security vulnerability, please report it through our [contact form](https://ecommpay.com/compliance/responsible-disclosure/).
 
 Please do not report security vulnerabilities through public GitHub Issues.
 

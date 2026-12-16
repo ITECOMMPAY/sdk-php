@@ -492,8 +492,7 @@ See [Testing](https://developers.ecommpay.com/en/en_pm_testing.html).
 
 ## Security
 
-Do not report security issues in public GitHub issues. Send them to
-[support@ecommpay.com](mailto:support@ecommpay.com).
+If you discover a security vulnerability, please report it through our [contact form](https://ecommpay.com/compliance/responsible-disclosure/). Please do not report security vulnerabilities through public GitHub Issues.
 
 ## License
 
