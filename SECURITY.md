@@ -1,0 +1,19 @@
+# Security Policy
+
+## Reporting a Vulnerability
+
+If you discover a security vulnerability, please report it privately:
+
+**Email**: [support@ecommpay.com](mailto:support@ecommpay.com)
+
+Please do not report security vulnerabilities through public GitHub Issues.
+
+Include the following information in your report:
+
+- Description of the vulnerability.
+- Affected SDK version.
+- Steps to reproduce the issue.
+
+Please do not include real API keys, payment credentials, or customer data in your report.
+
+Thank you for helping us keep our SDK secure.
