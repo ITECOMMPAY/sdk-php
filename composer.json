@@ -6,13 +6,14 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Alexander Stepanov",
-      "role": "Developer"
+      "name": "Ecommpay and contributors",
+      "homepage": "https://github.com/ITECOMMPAY/sdk-php/graphs/contributors"
     }
   ],
   "keywords": [
     "ecommpay",
     "payments",
+    "integration",
     "sdk"
   ],
   "require": {
