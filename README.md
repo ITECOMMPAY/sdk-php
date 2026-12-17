@@ -1,5 +1,11 @@
 # Ecommpay PHP SDK
 
+[![Latest Version](https://img.shields.io/packagist/v/ecommpay/sdk-php)](https://packagist.org/packages/ecommpay/sdk-php)
+[![PHP Version](https://img.shields.io/packagist/php-v/ecommpay/sdk-php)](https://packagist.org/packages/ecommpay/sdk-php)
+[![License](https://img.shields.io/packagist/l/ecommpay/sdk-php)](LICENSE)
+[![Tests](https://github.com/ITECOMMPAY/sdk-php/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ITECOMMPAY/sdk-php/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/ITECOMMPAY/sdk-php/graph/badge.svg?token=PYPPONCVHL)](https://codecov.io/gh/ITECOMMPAY/sdk-php)
+
 A PHP SDK for the Ecommpay payment platform. It supports generating [Payment Page](https://developers.ecommpay.com/en/en_PP_about.html) links, 
 making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Integration_About.html), and [handling callbacks](https://developers.ecommpay.com/en/en_platform_callbacks.html).
 
@@ -37,12 +43,24 @@ making requests to the [Gate API](https://developers.ecommpay.com/en/en_Gate_Int
 
 ## Installation
 
+Install the SDK using Composer:
+
 ```bash
 composer require ecommpay/sdk-php
 ```
 
-If an HTTP client is installed in your project, the SDK will attempt to detect and use it automatically. If no HTTP client is installed, 
-you will need to install one to send requests to Gate. Any PSR-compatible HTTP client will work, such as Guzzle.
+### HTTP Client
+
+The SDK automatically detects and uses an installed PSR-18 compatible HTTP client. 
+
+If none is available, an HTTP client will be installed automatically when you install the SDK. 
+
+By default, Symfony HTTP Client may be installed. 
+If you prefer to use a different HTTP client, such as Guzzle, install it manually beforehand:
+
+```bash
+composer require guzzlehttp/guzzle
+```
 
 ## Usage
 
@@ -474,8 +492,7 @@ See [Testing](https://developers.ecommpay.com/en/en_pm_testing.html).
 
 ## Security
 
-Do not report security issues in public GitHub issues. Send them to
-[support@ecommpay.com](mailto:support@ecommpay.com).
+If you discover a security vulnerability, please report it through our [contact form](https://ecommpay.com/compliance/responsible-disclosure/). Please do not report security vulnerabilities through public GitHub Issues.
 
 ## License
 
