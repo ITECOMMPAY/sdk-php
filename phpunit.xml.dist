@@ -9,5 +9,8 @@
         <include>
             <directory suffix=".php">src</directory>
         </include>
+        <exclude>
+            <file>./src/Version.php</file>
+        </exclude>
     </coverage>
 </phpunit>

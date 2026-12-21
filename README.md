@@ -397,7 +397,10 @@ $handler = new GateCallbackHandler(
     'YOUR_SECRET_KEY',
     
     /* [optional] *Parameters that should be ignored when verifying the signature */
-    ['custom_param']
+    ['custom_param'],
+    
+    /* [optional] If specified, it will be used to verify the signature if verification with the main key fails */
+    'BACKUP_SECRET_KEY'
 );
 ```
 
