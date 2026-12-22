@@ -124,14 +124,15 @@ class GateCallbackHandlerTest extends TestCase
         // First try - without backup secret key
         $handler = new GateCallbackHandler('123');
 
-        $this->expectException(SignatureException::class);
-        $this->expectExceptionMessage('Invalid signature');
-
-        $handler->parseAndVerify(self::RAW_CALLBACK_SIGNED_WITH_BACKUP_KEY);
+        try {
+            $handler->parseAndVerify(self::RAW_CALLBACK_SIGNED_WITH_BACKUP_KEY);
+            $this->fail('Expected SignatureException was not thrown');
+        } catch (SignatureException $e) {
+            $this->assertEquals('Invalid signature', $e->getMessage());
+        }
 
         // Second try - with backup secret key (should not throw exception)
         $handler = new GateCallbackHandler('123', [], 'backup-123');
-
         $handler->parseAndVerify(self::RAW_CALLBACK_SIGNED_WITH_BACKUP_KEY);
     }
 
