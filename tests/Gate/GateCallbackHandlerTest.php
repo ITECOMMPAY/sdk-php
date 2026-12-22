@@ -245,6 +245,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -258,6 +259,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -271,6 +273,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -284,6 +287,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -297,6 +301,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -310,6 +315,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -323,6 +329,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -336,6 +343,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -349,6 +357,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -362,6 +371,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -375,6 +385,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -388,6 +399,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -401,6 +413,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -414,6 +427,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -427,6 +441,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -440,6 +455,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -453,6 +469,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -466,6 +483,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -479,6 +497,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -492,6 +511,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -505,6 +525,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -518,6 +539,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -531,6 +553,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -544,6 +567,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -557,6 +581,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -570,6 +595,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -583,6 +609,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -596,6 +623,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -609,6 +637,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -622,6 +651,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -635,6 +665,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -648,6 +679,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -661,6 +693,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -674,6 +707,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -687,6 +721,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -700,6 +735,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -713,6 +749,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -726,6 +763,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
@@ -739,6 +777,7 @@ class GateCallbackHandlerTest extends TestCase
 
         $reflection = new ReflectionClass($handler);
         $property = $reflection->getProperty('hooks');
+        $property->setAccessible(true);
 
         $hooks = $property->getValue($handler);
 
