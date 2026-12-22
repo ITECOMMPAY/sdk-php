@@ -87,19 +87,19 @@ final class GateCallbackHandler
             }
         }
 
-        $signer = new Signer($this->secretKey, $this->signatureIgnoredParams);
-        $valid = $signer->verify($data);
+        $keys = array_filter([
+            $this->secretKey,
+            $this->backupSecretKey,
+        ], fn(string $key) => $key !== '');
 
-        if (!$valid && $this->backupSecretKey !== '') {
-            $signer = new Signer($this->backupSecretKey, $this->signatureIgnoredParams);
-            $valid = $signer->verify($data);
+        foreach ($keys as $key) {
+            $signer = new Signer($key, $this->signatureIgnoredParams);
+            if ($signer->verify($data)) {
+                return new GateCallback($data);
+            }
         }
 
-        if (!$valid) {
-            throw new SignatureException('Invalid signature');
-        }
-
-        return new GateCallback($data);
+        throw new SignatureException('Invalid signature');
     }
 
     /**
