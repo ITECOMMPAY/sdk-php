@@ -7,6 +7,7 @@ declare(strict_types=1);
 namespace Tests\Gate;
 
 use Ecommpay\Exception\GateApiException;
+use Ecommpay\Exception\InvalidArgumentException;
 use Ecommpay\Exception\NetworkException;
 use Ecommpay\Gate\GateApiClient;
 use PHPUnit\Framework\TestCase;
@@ -203,6 +204,24 @@ class GateApiClientTest extends TestCase
         $this->expectExceptionMessage('HTTP request failed: Connection timed out');
 
         $gate->send('/v2/payment/card/sale', ['payment_id' => 'TEST']);
+    }
+
+    public function testMalformedJson(): void
+    {
+        $mockClient = new MockClient();
+        $mockClient->setDefaultResponse(
+            new Response(200, ['Content-Type' => 'application/json'], '{"status": "success"}')
+        );
+
+        $gate = $this->createApiClient($mockClient);
+
+        try {
+            $gate->send('/v2/payment/card/sale', ['payment_id' => "\xB1\x31"]);
+            $this->fail('Expected InvalidArgumentException was not thrown');
+        } catch (InvalidArgumentException $e) {
+            $this->assertStringContainsString('Unable to encode request body to JSON', $e->getMessage());
+            $this->assertInstanceOf(JsonException::class, $e->getPrevious());
+        }
     }
 
     public function testInvalidJsonResponse(): void

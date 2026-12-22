@@ -51,18 +51,23 @@ use JsonException;
 
 final class GateCallbackHandler
 {
-    private Signer $signer;
-
     /**
      * @var AbstractHook[]
      */
     private array $hooks = [];
 
+    private string $secretKey;
+    private array $signatureIgnoredParams;
+    private string $backupSecretKey;
+
     public function __construct(
         string $secretKey,
-        array $signatureIgnoredParams = []
+        array $signatureIgnoredParams = [],
+        string $backupSecretKey = ''
     ) {
-        $this->signer = new Signer($secretKey, $signatureIgnoredParams);
+        $this->secretKey = $secretKey;
+        $this->signatureIgnoredParams = $signatureIgnoredParams;
+        $this->backupSecretKey = $backupSecretKey;
     }
 
     /**
@@ -82,11 +87,19 @@ final class GateCallbackHandler
             }
         }
 
-        if (!$this->signer->verify($data)) {
-            throw new SignatureException('Invalid signature');
+        $keys = array_filter([
+            $this->secretKey,
+            $this->backupSecretKey,
+        ], fn (string $key) => $key !== '');
+
+        foreach ($keys as $key) {
+            $signer = new Signer($key, $this->signatureIgnoredParams);
+            if ($signer->verify($data)) {
+                return new GateCallback($data);
+            }
         }
 
-        return new GateCallback($data);
+        throw new SignatureException('Invalid signature');
     }
 
     /**
