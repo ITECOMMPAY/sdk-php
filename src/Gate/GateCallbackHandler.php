@@ -90,7 +90,7 @@ final class GateCallbackHandler
         $keys = array_filter([
             $this->secretKey,
             $this->backupSecretKey,
-        ], fn(string $key) => $key !== '');
+        ], fn (string $key) => $key !== '');
 
         foreach ($keys as $key) {
             $signer = new Signer($key, $this->signatureIgnoredParams);
