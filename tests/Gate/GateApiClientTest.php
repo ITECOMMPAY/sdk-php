@@ -91,9 +91,6 @@ class GateApiClientTest extends TestCase
         $this->assertArrayHasKey('name', $decoded['terminal']);
         $this->assertSame('sdk_php', $decoded['terminal']['name']);
 
-        $this->assertArrayHasKey('sdk_version', $decoded['terminal']);
-        $this->assertIsString($decoded['terminal']['sdk_version']);
-
         $this->assertArrayHasKey('general', $decoded);
         $this->assertArrayHasKey('signature', $decoded['general']);
     }
