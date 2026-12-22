@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Tests\PaymentPage\Serialization;
 
+use Ecommpay\Exception\SerializationException;
 use Ecommpay\Money;
 use Ecommpay\PaymentPage\Dto\AvsParams;
 use Ecommpay\PaymentPage\Dto\BillingParams;
@@ -20,6 +21,7 @@ use Ecommpay\PaymentPage\Dto\PaymentParams;
 use Ecommpay\PaymentPage\Dto\RecurringParams;
 use PHPUnit\Framework\TestCase;
 use DateTimeImmutable;
+use JsonException;
 
 class PaymentParamsSerializerTest extends TestCase
 {
@@ -377,5 +379,24 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertSame(1000, $result['payment_amount']);
         $this->assertSame('test-payment-123', $result['payment_id']);
         $this->assertSame('{"id":777,"other-field":"other-value"}', $result['interface_type']);
+    }
+
+    public function testSerializeMalformedJson(): void
+    {
+        $payment = new PaymentParams(
+            123,
+            'test-payment-123',
+            Money::fromMajor(10, 'USD'),
+        );
+
+        $payment->additionalInfo = ['param' => "\xB1\x31"];
+
+        try {
+            $this->serializer->serialize($payment);
+            $this->fail('Expected SerializationException was not thrown');
+        } catch (SerializationException $e) {
+            $this->assertStringContainsString('Could not encode field as JSON', $e->getMessage());
+            $this->assertInstanceOf(JsonException::class, $e->getPrevious());
+        }
     }
 }

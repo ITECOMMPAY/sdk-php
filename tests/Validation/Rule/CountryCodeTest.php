@@ -25,6 +25,12 @@ class CountryCodeTest extends TestCase
         $this->assertNull($result);
     }
 
+    public function testReturnsErrorWhenValueIsNotString(): void
+    {
+        $result = $this->rule->validate('country', [], new ValidationContext(new stdClass()));
+        $this->assertSame('country must be a string', $result);
+    }
+
     /**
      * @dataProvider validCountryCodeProvider
      */

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Validation\Rule;
 
+use Ecommpay\Exception\InvalidArgumentException;
 use Ecommpay\Validation\Rule\Regex;
 use Ecommpay\Validation\ValidationContext;
 use PHPUnit\Framework\TestCase;
@@ -68,5 +69,13 @@ class RegexTest extends TestCase
         $result = $rule->validate('code', 'abc', new ValidationContext(new stdClass()));
 
         $this->assertSame('code must contain only digits', $result);
+    }
+
+    public function testThrowsWhenPatternIsEmpty(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Pattern cannot be empty');
+
+        new Regex('');
     }
 }
