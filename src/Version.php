@@ -24,7 +24,7 @@ final class Version
             && InstalledVersions::isInstalled(self::PACKAGE_NAME)
         ) {
             $version = InstalledVersions::getPrettyVersion(self::PACKAGE_NAME);
-            if ($version === null || !preg_match('/^v?\d+\.\d+\.\d+$/', $version)) {
+            if ($version === null || preg_match('/^v?\d+\.\d+\.\d+$/', $version) !== 1) {
                 return null;
             }
             return preg_replace('/^v/', '', $version);
