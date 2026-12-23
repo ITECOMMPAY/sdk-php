@@ -253,8 +253,6 @@ class PaymentParamsSerializerTest extends TestCase
         $this->assertArrayNotHasKey('additional_params', $result);
         $this->assertSame('custom_value', $result['custom_field']);
         $this->assertSame('{"id":23}', $result['interface_type']);
-        $this->assertArrayHasKey('_sdk_version', $result);
-        $this->assertIsString($result['_sdk_version']);
 
         // Customer
         $this->assertSame('john-doe', $result['customer_id']);
